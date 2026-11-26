@@ -374,14 +374,15 @@ export default function EnquirePage() {
                         }}
                       >
                         <option value="">Select a service...</option>
-                        <option value="Market Entry Studies">Market Entry Studies</option>
-                        <option value="Brand Awareness & Perception">Brand Awareness &amp; Perception Analysis</option>
-                        <option value="Consumer & Customer Satisfaction">Consumer &amp; Customer Satisfaction Surveys</option>
-                        <option value="Product Concept & Usage Testing">Product Concept &amp; Usage Testing</option>
-                        <option value="Competitive Intelligence Research">Competitive Intelligence Research</option>
-                        <option value="Pricing & Positioning Analysis">Pricing &amp; Positioning Analysis</option>
-                        <option value="Data Analytics & Reporting">Data Analytics &amp; Reporting</option>
-                        <option value="Tracking & Panel Research">Tracking &amp; Panel Research</option>
+                        <option value="Pharmaceutical Market Intelligence">Pharmaceutical Market Intelligence</option>
+                        <option value="Healthcare Professional Research">Healthcare Professional Research</option>
+                        <option value="Patient Insights & Experience Research">Patient Insights &amp; Experience Research</option>
+                        <option value="Medical Device & Diagnostics Research">Medical Device &amp; Diagnostics Research</option>
+                        <option value="Market Opportunity Assessment">Market Opportunity Assessment</option>
+                        <option value="Market Entry & Expansion Strategy">Market Entry &amp; Expansion Strategy</option>
+                        <option value="Customer Experience & Satisfaction Research">Customer Experience &amp; Satisfaction Research</option>
+                        <option value="Competitive Intelligence">Competitive Intelligence</option>
+                        <option value="Analytics & Strategic Consulting">Analytics &amp; Strategic Consulting</option>
                         <option value="Custom Scope">Custom Multiphase Scope</option>
                       </select>
                     </div>
@@ -411,17 +412,19 @@ export default function EnquirePage() {
                         }}
                       >
                         <option value="">Select industry vertical...</option>
-                        <option value="Banking & Finance">Banking &amp; Finance</option>
-                        <option value="FMCG & Retail">FMCG &amp; Retail</option>
-                        <option value="Technology & Telecom">Technology &amp; Telecom</option>
-                        <option value="Healthcare & Pharma">Healthcare &amp; Pharmaceuticals</option>
-                        <option value="Automobiles">Automobiles &amp; Mobility</option>
-                        <option value="Education & E-Learning">Education &amp; E-Learning</option>
-                        <option value="Media & Entertainment">Media &amp; Entertainment</option>
-                        <option value="Energy & Utilities">Energy &amp; Utilities</option>
-                        <option value="Travel & Hospitality">Travel &amp; Hospitality</option>
-                        <option value="Cosmetics & Luxury">Cosmetics &amp; Luxury Goods</option>
-                        <option value="Other">Other Sector</option>
+                        <option value="Healthcare & Life Sciences">Healthcare &amp; Life Sciences</option>
+                        <option value="Pharmaceutical & Biotechnology">Pharmaceutical &amp; Biotechnology</option>
+                        <option value="Medical Devices & Diagnostics">Medical Devices &amp; Diagnostics</option>
+                        <option value="Hospitals, Payers & Health Authorities">Hospitals, Payers &amp; Health Authorities</option>
+                        <option value="Technology & Software">Technology &amp; Software</option>
+                        <option value="Financial Services">Financial Services</option>
+                        <option value="Telecommunications">Telecommunications</option>
+                        <option value="Manufacturing & Industrial Markets">Manufacturing &amp; Industrial Markets</option>
+                        <option value="Logistics & Supply Chain">Logistics &amp; Supply Chain</option>
+                        <option value="Professional Services & Education">Professional Services &amp; Education</option>
+                        <option value="Government & Public Sector">Government &amp; Public Sector</option>
+                        <option value="Energy & Infrastructure">Energy &amp; Infrastructure</option>
+                        <option value="Other">Other B2B Sector</option>
                       </select>
                     </div>
                   </div>

@@ -23,60 +23,56 @@ export default function ProcessPage() {
 
   const stages = [
     {
-      num: 'Stage 01',
-      title: 'Discover',
-      tagline: 'Needs identification, scoping, and strategic framework development.',
+      num: 'Stage 01 · Strategic Scoping & Design',
+      title: 'Research Designed Around Business Impact',
+      tagline: "Every engagement begins with a clear understanding of the client's strategic objectives, followed by a customized methodology tailored to Healthcare and B2B realities.",
       icon: Search,
       deliverables: 'Methodology Brief & Sampling Protocol',
       points: [
-        'Stakeholder alignment & strategic objective calibration',
-        'Hypothesis formulation & decision boundary definition',
-        'Custom methodology design (qualitative, quantitative, or hybrid)',
-        'Target sample definition, feasibility assessment & quota setting',
+        'Strategic objective alignment & decision-oriented scoping',
+        'Customized methodology design (Quantitative, Qualitative, or Hybrid)',
+        'Healthcare & B2B stakeholder feasibility and target quota definition',
+        'Centralized multi-country project governance across GCC, Middle East & APAC',
       ],
-      image: './assests/about-consulting-meeting.jpg',
     },
     {
-      num: 'Stage 02',
-      title: 'Investigate',
-      tagline: 'Multi-methodology qualitative and quantitative data collection.',
+      num: 'Stage 02 · Statistical Confidence at Scale',
+      title: 'Quantitative Research',
+      tagline: 'Quantitative research provides the statistical confidence required to make informed decisions across healthcare professionals, business leaders, and multi-country markets.',
       icon: Layers,
-      deliverables: 'Verified Primary Datasets & Fieldwork Logs',
+      deliverables: 'Verified Quantitative Datasets & Multi-Country Logs',
       points: [
-        'Primary executive interviews (IDIs) & specialized C-suite access',
-        'High-integrity representative surveying across CATI, CAWI, and CAPI instruments',
-        'Rigorous GPS and digital timestamp respondent verification',
-        'In-depth secondary intelligence & competitive document auditing',
+        'Computer-Assisted Telephone Interviewing (CATI) & Computer-Assisted Web Interviewing (CAWI)',
+        'Computer-Assisted Personal Interviewing (CAPI) & Mobile Research',
+        'Longitudinal Tracking Studies for brand performance and sentiment over time',
+        'Multi-Country Research Programs across GCC, Middle East, and APAC',
       ],
-      image: './assests/FMCG-Retail.jpg',
     },
     {
-      num: 'Stage 03',
-      title: 'Interpret',
-      tagline: 'Deep analytical synthesis, pattern discovery, and predictive modeling.',
+      num: 'Stage 03 · Context & Deeper Exploration',
+      title: 'Qualitative Research',
+      tagline: 'Understanding human behavior requires context, exploration, and deeper engagement—uncovering the motivations, perceptions, attitudes, and emotions influencing decision-making.',
       icon: Cpu,
-      deliverables: 'Statistical Models & Correlation Matrix',
+      deliverables: 'Qualitative Synthesis & Stakeholder Insights',
       points: [
-        'Multi-source statistical correlation & data cleaning with semantic validation',
-        'Market simulation models, Conjoint/MaxDiff, and Van Westendorp pricing curves',
-        'Structural trend validation, anomaly detection & driver analysis',
-        'Cross-tabulation and sub-demographic behavioral segmentation',
+        'In-Depth Interviews (IDIs) with physicians, patients, executives, policymakers, and industry experts',
+        'Focus Group Discussions & Online Communities for targeted stakeholder groups',
+        'Key Opinion Leader (KOL) Interviews to understand evolving treatment landscapes',
+        'Ethnographic Research observing real-world environments and behaviors',
       ],
-      image: './assests/hero-editorial-architecture.jpg',
     },
     {
-      num: 'Stage 04',
-      title: 'Recommend',
-      tagline: 'Actionable strategic roadmaps and executive business guidance.',
+      num: 'Stage 04 · Turning Intelligence into Action',
+      title: 'Analytics & Strategic Consulting',
+      tagline: 'Zivaro combines research expertise with advanced analytics and consulting capabilities to help clients maximize the impact of their investments and initiatives.',
       icon: Award,
-      deliverables: 'Board Briefing Deck & Interactive BI Dashboards',
+      deliverables: 'Executive Dashboards & Strategic Advisory Deck',
       points: [
-        'Board-ready executive briefings & interactive BI dashboard deployment',
-        'Prioritized commercial roadmaps with risk mitigation matrices',
-        'Clear, defensible ROI projections and operational go-to-market milestones',
-        'Post-delivery advisory and longitudinal KPI governance',
+        'Market Sizing & Forecasting and Segmentation & Customer Profiling',
+        'Conjoint Analysis & Driver Analysis for product and satisfaction optimization',
+        'Predictive Analytics anticipating future market behaviors and opportunities',
+        'Executive Dashboards & Business Intelligence for faster decision-making',
       ],
-      image: './assests/Technology-Telecommunications.jpeg',
     },
   ];
 
@@ -89,12 +85,12 @@ export default function ProcessPage() {
         breadcrumb="Process"
       />
 
-      {/* 4 Stages Detailed Section */}
-      <section className="section" style={{ background: '#FFFFFF' }}>
+      {/* 4 Stages Detailed Section on Mist */}
+      <section className="section zivaro-grad-mist">
         <div className="wrap">
           <div className="section-head">
             <div>
-              <span className="eyebrow">Rigorous Governance</span>
+              <span className="eyebrow !bg-white/85 border border-[#C8A24D]/35">Rigorous Governance</span>
               <h2 className="t1">Methodical Governance from Discovery to Executive Action</h2>
             </div>
             <p className="lead">
@@ -113,7 +109,7 @@ export default function ProcessPage() {
                     borderRadius: '24px',
                     border: '1px solid var(--line)',
                     padding: 'clamp(28px, 4vw, 44px)',
-                    boxShadow: '0 12px 32px -12px rgba(7, 27, 51, 0.08)',
+                    boxShadow: '0 12px 32px -12px rgba(11, 31, 58, 0.08)',
                     display: 'grid',
                     gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
                     gap: ' clamp(24px, 4vw, 48px)',
@@ -194,17 +190,39 @@ export default function ProcessPage() {
                     <div 
                       style={{ 
                         borderRadius: '20px', 
-                        overflow: 'hidden', 
-                        boxShadow: '0 16px 36px -12px rgba(7, 27, 51, 0.15)',
-                        border: '1px solid var(--line)',
-                        height: '280px',
+                        background: 'linear-gradient(135deg, #0B1F3A 0%, #122B4D 100%)',
+                        border: '1px solid #1E3A5F',
+                        padding: '32px 28px',
+                        color: '#FFFFFF',
+                        boxShadow: '0 16px 36px -12px rgba(11, 31, 58, 0.25)',
                       }}
                     >
-                      <img 
-                        src={stg.image} 
-                        alt={`${stg.title} Phase`}
-                        style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-                      />
+                      <div style={{ fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#C8A24D', marginBottom: '10px' }}>
+                        {stg.num}
+                      </div>
+                      <h4 style={{ fontSize: '1.25rem', color: '#FFFFFF', marginBottom: '12px' }}>
+                        Key Deliverable
+                      </h4>
+                      <p style={{ fontSize: '0.96rem', color: '#DCE3EC', lineHeight: '1.6', marginBottom: '20px' }}>
+                        {stg.deliverables}
+                      </p>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                        {stg.points.map((pt, pIdx) => (
+                          <span
+                            key={pIdx}
+                            style={{
+                              fontSize: '0.78rem',
+                              padding: '5px 10px',
+                              borderRadius: '999px',
+                              background: 'rgba(200, 162, 77, 0.14)',
+                              border: '1px solid rgba(200, 162, 77, 0.35)',
+                              color: '#DFBE6F',
+                            }}
+                          >
+                            {pt.split('(')[0].split('with')[0].trim()}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -214,8 +232,8 @@ export default function ProcessPage() {
         </div>
       </section>
 
-      {/* Compliance & Standards Section */}
-      <section className="section section-soft">
+      {/* Compliance & Standards Section (Crisp White) */}
+      <section className="section bg-[#FFFFFF]">
         <div className="wrap">
           <div className="section-head">
             <div>

@@ -99,8 +99,8 @@ export default function AboutPage() {
         breadcrumb="About Us"
       />
 
-      {/* Mission & Story Section */}
-      <section className="section" style={{ background: '#FFFFFF' }}>
+      {/* Mission & Story Section (Mist Band following Full-Bleed Navy Header) */}
+      <section className="section zivaro-grad-mist">
         <div className="wrap">
           <div 
             style={{ 
@@ -111,37 +111,37 @@ export default function AboutPage() {
             }}
           >
             <div className="about-mission-copy">
-              <span className="eyebrow">Our Mission</span>
+              <span className="eyebrow !bg-white/85 border border-[#C8A24D]/35">Our Mission</span>
               <h2 className="t1" style={{ fontSize: 'clamp(1.8rem, 3.2vw, 2.6rem)', marginBottom: '24px' }}>
-                Transforming Market Research Through Intelligence &amp; Innovation
+                Transforming Data into Strategic Advantage
               </h2>
               <p style={{ color: 'var(--text)', fontSize: '1.05rem', lineHeight: '1.7', marginBottom: '20px' }}>
-                At <strong style={{ color: 'var(--navy)' }}>Zivaro Global Research Pvt Ltd</strong>, we are redefining how insights drive sustainable organizational growth. Established in Chennai, our mission is to empower enterprises with quality-driven, data-backed intelligence that fuels high-impact business decisions.
+                <strong style={{ color: 'var(--navy)' }}>Zivaro Global Research</strong> helps organizations navigate uncertainty with confidence through market intelligence, strategic research, advanced analytics, and advisory solutions tailored to the unique realities of Healthcare and B2B markets.
               </p>
               <p style={{ color: 'var(--text)', fontSize: '1.05rem', lineHeight: '1.7', marginBottom: '20px' }}>
-                We believe that market research should go far beyond standard numbers and tables — it should reveal latent opportunities, decode shifting human behavior, and inspire strategic innovation.
+                Headquartered in India and Dubai, serving clients across the GCC, Middle East, and Asia-Pacific regions, we deliver evidence-based insights that empower leadership teams to identify opportunities, reduce risk, strengthen market positioning, and accelerate growth.
               </p>
               <p style={{ color: 'var(--text)', fontSize: '1.05rem', lineHeight: '1.7', marginBottom: '32px' }}>
-                Our team brings together seasoned analytical talent, proprietary research frameworks, and deep sector specializations across global business landscapes.
+                We believe methodologies are valuable not because they generate data, but because they generate decisions.
               </p>
 
               <div style={{ display: 'grid', gap: '16px' }}>
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
                   <CheckCircle2 style={{ width: '20px', height: '20px', color: 'var(--cyan-700)', flexShrink: 0, marginTop: '3px' }} />
                   <div style={{ fontSize: '0.96rem', color: 'var(--text)', lineHeight: '1.5' }}>
-                    <strong style={{ color: 'var(--navy)' }}>B2B Market Intelligence:</strong> High-level industry intelligence for strategic execution.
+                    <strong style={{ color: 'var(--navy)' }}>Healthcare &amp; Life Sciences:</strong> Specialized knowledge across pharmaceuticals, healthcare providers, medical devices, biotechnology, and life sciences.
                   </div>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
                   <CheckCircle2 style={{ width: '20px', height: '20px', color: 'var(--cyan-700)', flexShrink: 0, marginTop: '3px' }} />
                   <div style={{ fontSize: '0.96rem', color: 'var(--text)', lineHeight: '1.5' }}>
-                    <strong style={{ color: 'var(--navy)' }}>Consumer &amp; B2C Dynamics:</strong> Deep behavioral sentiment, pain points, and preference tracking.
+                    <strong style={{ color: 'var(--navy)' }}>B2B Market Intelligence:</strong> Supporting strategic decision-making across Technology, Finance, Telecom, Manufacturing, Industrial, Logistics, Energy, and Public Sector.
                   </div>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
                   <CheckCircle2 style={{ width: '20px', height: '20px', color: 'var(--cyan-700)', flexShrink: 0, marginTop: '3px' }} />
                   <div style={{ fontSize: '0.96rem', color: 'var(--text)', lineHeight: '1.5' }}>
-                    <strong style={{ color: 'var(--navy)' }}>Healthcare &amp; Life Sciences:</strong> Highly ethical and compliant studies across pharma and biotech.
+                    <strong style={{ color: 'var(--navy)' }}>GCC, Middle East &amp; APAC Coverage:</strong> Seamless execution across 19 markets powered by India &amp; Dubai headquarters.
                   </div>
                 </div>
               </div>
@@ -160,12 +160,14 @@ export default function AboutPage() {
                 }}
               >
                 <img 
-                  src="/assets/img/about-consulting-meeting.jpg" 
-                  alt="Research Analytics Team" 
+                  src="/assets/img/B2B-Market-Intelligence.webp" 
+                  alt="Research Analytics Team"
+                  width="735"
+                  height="490"
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[3/2] object-cover"
                   style={{ borderRadius: '16px', width: '100%', height: 'auto', display: 'block' }}
-                  onError={(e) => {
-                    e.currentTarget.src = '/assests/about-consulting-meeting.jpg';
-                  }}
                 />
               </div>
             </div>
@@ -173,16 +175,16 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Why Organizations Choose Zivaro / Value Pillars */}
-      <section className="section section-soft">
+      {/* Why Leading Organizations Choose Zivaro / Value Pillars (Crisp White) */}
+      <section className="section bg-[#FFFFFF]" id="standards">
         <div className="wrap">
           <div className="section-head">
             <div>
               <span className="eyebrow">Value Pillars</span>
-              <h2 className="t1">Why Organizations Choose Zivaro</h2>
+              <h2 className="t1">Why Leading Organizations Choose Zivaro</h2>
             </div>
             <p className="lead">
-              Discover the foundational principles that set us apart as a dependable strategic research partner.
+              Our combination of healthcare expertise, B2B intelligence, regional market understanding, and analytical excellence enables clients to create lasting value.
             </p>
           </div>
 
@@ -205,7 +207,7 @@ export default function AboutPage() {
                 padding: '32px 28px', 
                 borderRadius: '20px', 
                 border: '1px solid var(--line)', 
-                boxShadow: '0 12px 28px -12px rgba(7, 27, 51, 0.08)',
+                boxShadow: '0 12px 28px -12px rgba(11, 31, 58, 0.08)',
                 transition: 'box-shadow 0.35s ease, border-color 0.3s ease',
               }}
             >
@@ -243,7 +245,7 @@ export default function AboutPage() {
                 padding: '32px 28px', 
                 borderRadius: '20px', 
                 border: '1px solid var(--line)',
-                boxShadow: '0 12px 28px -12px rgba(7, 27, 51, 0.08)',
+                boxShadow: '0 12px 28px -12px rgba(11, 31, 58, 0.08)',
                 transition: 'box-shadow 0.35s ease, border-color 0.3s ease',
               }}
             >
@@ -281,7 +283,7 @@ export default function AboutPage() {
                 padding: '32px 28px', 
                 borderRadius: '20px', 
                 border: '1px solid var(--line)',
-                boxShadow: '0 12px 28px -12px rgba(7, 27, 51, 0.08)',
+                boxShadow: '0 12px 28px -12px rgba(11, 31, 58, 0.08)',
                 transition: 'box-shadow 0.35s ease, border-color 0.3s ease',
               }}
             >
@@ -319,7 +321,7 @@ export default function AboutPage() {
                 padding: '32px 28px', 
                 borderRadius: '20px', 
                 border: '1px solid var(--line)',
-                boxShadow: '0 12px 28px -12px rgba(7, 27, 51, 0.08)',
+                boxShadow: '0 12px 28px -12px rgba(11, 31, 58, 0.08)',
                 transition: 'box-shadow 0.35s ease, border-color 0.3s ease',
               }}
             >
@@ -350,20 +352,20 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Performance Indicators Banner */}
-      <section className="section" style={{ background: '#FFFFFF' }}>
+      {/* Performance Indicators Banner (Mist Container framing Feature Navy Box) */}
+      <section className="section zivaro-grad-mist">
         <div className="wrap">
           <div 
-            className="indicators-box"
+            className="indicators-box zivaro-grad-feature overflow-hidden"
             style={{ 
-              background: 'linear-gradient(135deg, var(--navy) 0%, var(--navy-700) 100%)', 
               borderRadius: '24px', 
               padding: 'clamp(36px, 5vw, 64px)', 
               color: '#FFFFFF',
-              boxShadow: '0 24px 48px -16px rgba(7, 27, 51, 0.35)',
+              boxShadow: '0 24px 48px -16px rgba(11, 31, 58, 0.35)',
             }}
           >
-            <div 
+            <div
+              className="relative z-10"
               style={{ 
                 display: 'grid', 
                 gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', 
@@ -376,65 +378,46 @@ export default function AboutPage() {
                   className="eyebrow" 
                   style={{ background: 'rgba(255,255,255,0.1)', color: 'var(--cyan)' }}
                 >
-                  Measurable Impact
+                  Verified Footprint
                 </span>
                 <h2 style={{ fontSize: 'clamp(1.8rem, 3vw, 2.4rem)', color: '#FFFFFF', marginBottom: '16px' }}>
-                  Our Performance Indicators
+                  Our Core Operational Scope
                 </h2>
                 <p style={{ color: 'var(--on-dark)', fontSize: '1.05rem', lineHeight: '1.6', marginBottom: '28px', maxWidth: '44ch' }}>
-                  Our commitment to research excellence is reflected in rigorous analytical governance and long-term client retention.
+                  Built around Healthcare and B2B sector fluency, senior partner oversight, and ESOMAR-governed research across 19 markets.
                 </p>
                 <button
                   type="button"
                   className="btn btn-cyan btn-sm"
                   onClick={() => navigate('/contact')}
                 >
-                  <span>Connect With An Analyst</span>
+                  <span>Start a Research Brief</span>
                   <span className="arr">
                     <ArrowRight style={{ width: '16px', height: '16px' }} />
                   </span>
                 </button>
               </div>
 
-              <div style={{ display: 'grid', gap: '22px' }}>
-                <div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px', fontSize: '0.95rem', fontWeight: 600 }}>
-                    <span>Research Excellence</span>
-                    <span style={{ color: 'var(--cyan)' }}>94%</span>
-                  </div>
-                  <div style={{ height: '8px', background: 'rgba(255,255,255,0.14)', borderRadius: '999px', overflow: 'hidden' }}>
-                    <div className="indicator-bar-fill" style={{ width: '94%', height: '100%', background: 'linear-gradient(90deg, var(--cyan-700), var(--cyan))', borderRadius: '999px', transformOrigin: 'left' }} />
-                  </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="rounded-2xl bg-white/[0.08] border border-white/15 p-5">
+                  <div className="font-head font-extrabold text-3xl text-[#C8A24D] leading-none mb-2">19</div>
+                  <div className="font-semibold text-white text-sm">Target Markets</div>
+                  <div className="text-xs text-[#DCE3EC] mt-1">8 GCC &amp; ME · 11 APAC</div>
                 </div>
-
-                <div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px', fontSize: '0.95rem', fontWeight: 600 }}>
-                    <span>Strategic Focus</span>
-                    <span style={{ color: 'var(--cyan)' }}>90%</span>
-                  </div>
-                  <div style={{ height: '8px', background: 'rgba(255,255,255,0.14)', borderRadius: '999px', overflow: 'hidden' }}>
-                    <div className="indicator-bar-fill" style={{ width: '90%', height: '100%', background: 'linear-gradient(90deg, var(--cyan-700), var(--cyan))', borderRadius: '999px', transformOrigin: 'left' }} />
-                  </div>
+                <div className="rounded-2xl bg-white/[0.08] border border-white/15 p-5">
+                  <div className="font-head font-extrabold text-3xl text-[#C8A24D] leading-none mb-2">20</div>
+                  <div className="font-semibold text-white text-sm">Specialized Sectors</div>
+                  <div className="text-xs text-[#DCE3EC] mt-1">10 Healthcare · 10 B2B</div>
                 </div>
-
-                <div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px', fontSize: '0.95rem', fontWeight: 600 }}>
-                    <span>Client-First Approach</span>
-                    <span style={{ color: 'var(--cyan)' }}>100%</span>
-                  </div>
-                  <div style={{ height: '8px', background: 'rgba(255,255,255,0.14)', borderRadius: '999px', overflow: 'hidden' }}>
-                    <div className="indicator-bar-fill" style={{ width: '100%', height: '100%', background: 'linear-gradient(90deg, var(--cyan-700), var(--cyan))', borderRadius: '999px', transformOrigin: 'left' }} />
-                  </div>
+                <div className="rounded-2xl bg-white/[0.08] border border-white/15 p-5">
+                  <div className="font-head font-extrabold text-3xl text-[#C8A24D] leading-none mb-2">2</div>
+                  <div className="font-semibold text-white text-sm">Strategic Hubs</div>
+                  <div className="text-xs text-[#DCE3EC] mt-1">India HQ (Chennai &amp; Bengaluru) · Dubai, UAE</div>
                 </div>
-
-                <div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px', fontSize: '0.95rem', fontWeight: 600 }}>
-                    <span>Sector-Specific Expertise</span>
-                    <span style={{ color: 'var(--cyan)' }}>92%</span>
-                  </div>
-                  <div style={{ height: '8px', background: 'rgba(255,255,255,0.14)', borderRadius: '999px', overflow: 'hidden' }}>
-                    <div className="indicator-bar-fill" style={{ width: '92%', height: '100%', background: 'linear-gradient(90deg, var(--cyan-700), var(--cyan))', borderRadius: '999px', transformOrigin: 'left' }} />
-                  </div>
+                <div className="rounded-2xl bg-white/[0.08] border border-white/15 p-5">
+                  <div className="font-head font-extrabold text-2xl text-[#C8A24D] leading-none mb-2">ESOMAR</div>
+                  <div className="font-semibold text-white text-sm">Governance &amp; Privacy</div>
+                  <div className="text-xs text-[#DCE3EC] mt-1">GDPR &amp; CCPA Compliant</div>
                 </div>
               </div>
             </div>

@@ -28,16 +28,16 @@ export const StickyScroll = ({
     setActiveCard(nextIndex);
   });
 
-  // Light, premium palette consistent with Zivaro's brand
+  // Light, premium palette consistent with Zivaro's Dark Blue, White & Gold system
   const defaultLightBackgrounds = [
-    "#FFFFFF", // 1. Warm white
-    "#EAF4FC", // 2. Pale ice blue
-    "#F1F5F9", // 3. Subtle cool grey
-    "#F8FAFC", // 4. Soft off-white
-    "#F7F9FC", // 5. Soft off-white
-    "#E6F2FB", // 6. Pale ice blue / light blue
-    "#F1F5F9", // 7. Subtle cool grey
-    "#EAF4FC", // 8. Pale ice blue
+    "#FFFFFF",
+    "#F6F8FB",
+    "#F9F5EB",
+    "#FFFFFF",
+    "#F6F8FB",
+    "#F9F5EB",
+    "#FFFFFF",
+    "#F6F8FB",
   ];
 
   const currentBg =
@@ -68,15 +68,15 @@ export const StickyScroll = ({
         <motion.div
           animate={{ backgroundColor: currentBg }}
           transition={{ duration: 0.45, ease: "easeInOut" }}
-          className="relative w-full rounded-3xl p-6 sm:p-8 lg:p-12 border border-slate-200/80 shadow-[0_20px_50px_-20px_rgba(7,27,51,0.08)] overflow-hidden"
+          className="relative w-full rounded-3xl p-6 sm:p-8 lg:p-12 border border-[#DCE3EC] shadow-[0_20px_50px_-20px_rgba(11,31,58,0.1)] overflow-hidden"
         >
           {/* Top Status & Interactive Navigation Bar */}
-          <div className="flex items-center justify-between gap-4 mb-6 sm:mb-8 border-b border-slate-200/70 pb-4">
+          <div className="flex items-center justify-between gap-4 mb-6 sm:mb-8 border-b border-[#DCE3EC] pb-4">
             <div className="flex items-center gap-2 sm:gap-3">
-              <span className="text-xs sm:text-sm font-mono font-bold tracking-widest text-[#071B33]">
+              <span className="text-xs sm:text-sm font-mono font-bold tracking-widest text-[#0B1F3A]">
                 SERVICE {String(activeCard + 1).padStart(2, "0")} / {String(cardLength).padStart(2, "0")}
               </span>
-              <span className="hidden sm:inline-block w-8 h-px bg-[#65BFFF]" />
+              <span className="hidden sm:inline-block w-8 h-px bg-[#C8A24D]" />
             </div>
 
             {/* Interactive Progress Indicators (Pills) */}
@@ -86,10 +86,10 @@ export const StickyScroll = ({
                   key={idx}
                   type="button"
                   onClick={() => handleJumpToCard(idx)}
-                  className={`h-2 transition-all duration-300 rounded-full cursor-pointer ${
+                  className={`h-2 transition-[width,background-color] duration-300 rounded-full cursor-pointer ${
                     activeCard === idx
-                      ? "w-7 sm:w-9 bg-[#071B33]"
-                      : "w-2 bg-slate-300 hover:bg-slate-400"
+                      ? "w-7 sm:w-9 bg-[#0B1F3A]"
+                      : "w-2 bg-[#DCE3EC] hover:bg-[#C8A24D]"
                   }`}
                   aria-label={`Jump to service ${idx + 1}`}
                 />
@@ -110,18 +110,32 @@ export const StickyScroll = ({
                   transition={{ duration: 0.35, ease: "easeOut" }}
                   className="space-y-3 sm:space-y-4"
                 >
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 border border-slate-200 text-[#071B33] text-xs font-semibold tracking-wide shadow-sm">
-                    <span className="w-2 h-2 rounded-full bg-[#65BFFF]" />
-                    <span>Active Capability</span>
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F9F5EB] border border-[#DCE3EC] text-[#8F6F28] text-xs font-semibold tracking-wide shadow-sm">
+                    <span className="w-2 h-2 rounded-full bg-[#C8A24D]" />
+                    <span>{activeItem.category || "Active Capability"}</span>
                   </div>
 
-                  <h3 className="text-xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold font-head text-[#071B33] tracking-tight leading-[1.14]">
+                  <h3 className="text-xl sm:text-3xl lg:text-4xl font-bold font-head text-[#0B1F3A] tracking-tight leading-[1.14]">
                     {activeItem.title}
                   </h3>
 
-                  <p className="text-sm sm:text-base lg:text-lg font-body text-[#4F5B6B] leading-relaxed max-w-xl">
+                  <p className="text-sm sm:text-base font-body text-[#475569] leading-relaxed max-w-xl">
                     {activeItem.description}
                   </p>
+
+                  {activeItem.points && activeItem.points.length > 0 && (
+                    <div className="flex flex-wrap gap-2 pt-2">
+                      {activeItem.points.map((pt, pIdx) => (
+                        <span
+                          key={pIdx}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#DCE3EC] text-xs font-medium text-[#0B1F3A]"
+                        >
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#C8A24D] shrink-0" />
+                          <span>{pt}</span>
+                        </span>
+                      ))}
+                    </div>
+                  )}
                 </motion.div>
               </AnimatePresence>
             </div>
@@ -130,7 +144,7 @@ export const StickyScroll = ({
             <div className="lg:col-span-6 order-2 lg:order-2">
               <div
                 className={cn(
-                  "relative w-full h-[190px] sm:h-[260px] lg:h-[380px] xl:h-[420px] rounded-2xl overflow-hidden shadow-lg border border-slate-200/80 bg-white",
+                  "relative w-full h-[190px] sm:h-[260px] lg:h-[380px] xl:h-[420px] rounded-2xl overflow-hidden shadow-lg border border-[#DCE3EC] bg-white",
                   contentClassName
                 )}
               >

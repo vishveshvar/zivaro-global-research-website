@@ -1,5 +1,4 @@
-import React, { useEffect } from 'react';
-import Cursor from './components/Cursor';
+import React, { Suspense, lazy, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Services from './components/Services';
@@ -12,42 +11,65 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import { ScrollTrigger } from './utils/gsap';
 import { RouterProvider, useRouter } from './utils/router';
+import { applyRouteMeta } from './utils/seo';
 
-// Dedicated Pages
-import AboutPage from './pages/AboutPage';
-import ServicesPage from './pages/ServicesPage';
-import ExpertisePage from './pages/ExpertisePage';
-import WorkPage from './pages/WorkPage';
-import ContactPage from './pages/ContactPage';
-import EnquirePage from './pages/EnquirePage';
+// Route-level code splitting for all inner pages
+const AboutPage = lazy(() => import('./pages/AboutPage'));
+const ServicesPage = lazy(() => import('./pages/ServicesPage'));
+const ExpertisePage = lazy(() => import('./pages/ExpertisePage'));
+const WorkPage = lazy(() => import('./pages/WorkPage'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
+const EnquirePage = lazy(() => import('./pages/EnquirePage'));
+const LeadershipPage = lazy(() => import('./pages/LeadershipPage'));
+const ProcessPage = lazy(() => import('./pages/ProcessPage'));
+const JoinPanelPage = lazy(() => import('./pages/JoinPanelPage'));
+
+function RouteSkeleton() {
+  return (
+    <div
+      aria-busy="true"
+      aria-label="Loading page content"
+      className="w-full min-h-[70vh] bg-[#FFFFFF]"
+    >
+      <div className="w-full zivaro-grad-feature py-20 lg:py-24">
+        <div className="wrap space-y-4">
+          <div className="h-6 w-36 rounded-full bg-white/10 animate-pulse" />
+          <div className="h-12 w-3/4 max-w-xl rounded-xl bg-white/15 animate-pulse" />
+          <div className="h-5 w-2/3 max-w-lg rounded-lg bg-white/10 animate-pulse" />
+        </div>
+      </div>
+      <div className="wrap py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="h-48 rounded-2xl bg-[#F6F8FB] border border-[#DCE3EC] animate-pulse" />
+          <div className="h-48 rounded-2xl bg-[#F6F8FB] border border-[#DCE3EC] animate-pulse" />
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function AppContent() {
   const { currentPath, navigate } = useRouter();
 
   useEffect(() => {
-    // Refresh ScrollTrigger when images load and layout stabilizes
     const handleLoad = () => {
       ScrollTrigger.refresh();
     };
-    window.addEventListener('load', handleLoad);
-
-    return () => {
-      window.removeEventListener('load', handleLoad);
-    };
+    window.addEventListener('load', handleLoad, { passive: true });
+    return () => window.removeEventListener('load', handleLoad);
   }, []);
 
   useEffect(() => {
-    // Intercept clicks on internal footer links for seamless SPA transitions
     const handleDocumentClick = (e) => {
       const link = e.target.closest('a');
       if (!link) return;
       const href = link.getAttribute('href');
       if (!href) return;
 
-      // Handle footer and in-page anchor mappings
       const pageAnchorMap = {
         '#services': '/services',
-        '#expertise': '/expertise',
+        '#expertise': '/industries',
+        '#industries': '/industries',
         '#work': '/work',
         '#contact': '/contact',
         '#top': '/',
@@ -56,14 +78,9 @@ function AppContent() {
       if (pageAnchorMap[href]) {
         e.preventDefault();
         navigate(pageAnchorMap[href]);
-      } else if (href === '#process' || href === '#leadership') {
+      } else if (href === '#process' || href === '#leadership' || href === '#geographic-reach') {
         e.preventDefault();
-        if (currentPath === '/') {
-          const target = document.querySelector(href);
-          if (target) target.scrollIntoView({ behavior: 'smooth' });
-        } else {
-          navigate('/' + href);
-        }
+        navigate('/' + href);
       } else if (href.startsWith('/') && !href.startsWith('//')) {
         e.preventDefault();
         navigate(href);
@@ -75,18 +92,16 @@ function AppContent() {
   }, [currentPath, navigate]);
 
   useEffect(() => {
-    if (currentPath === '/') {
-      document.title = 'Zivaro Global Research — Strategic Market Intelligence & Advisory';
-    }
+    applyRouteMeta(currentPath);
   }, [currentPath]);
 
-  // Page Component Mapping
   const renderCurrentPage = () => {
     switch (currentPath) {
       case '/about':
         return <AboutPage />;
       case '/services':
         return <ServicesPage />;
+      case '/industries':
       case '/expertise':
         return <ExpertisePage />;
       case '/work':
@@ -95,32 +110,22 @@ function AppContent() {
         return <ContactPage />;
       case '/enquire':
         return <EnquirePage />;
+      case '/leadership':
+        return <LeadershipPage />;
+      case '/process':
+        return <ProcessPage />;
+      case '/join-our-panel':
+        return <JoinPanelPage />;
       default:
-        // Approved Homepage — 100% Unchanged
         return (
           <>
-            {/* 2. Hero with Interactive Canvas Dots & 3D Live Intelligence Board */}
             <Hero />
-
-            {/* 4. Research Capabilities — Scroll-Drawn Journey */}
             <Services />
-
-            {/* 5. Industry Verticals — Expanding Panels & Marquee Ticker */}
             <Industries />
-
-            {/* 6. Methodology Framework — 4-Stage Stacking Card Deck */}
             <Methodology />
-
-            {/* 7. Editorial Insights & Selected Work — Draggable Carousel */}
             <Insights />
-
-            {/* 8. Leadership Team — Founder-Led Directorship */}
             <Leadership />
-
-            {/* 8.5 Client Testimonials — Animated Infinite Moving Cards */}
             <Testimonials />
-
-            {/* 9. Direct Engagement & Inquiry Brief Form */}
             <Contact />
           </>
         );
@@ -129,18 +134,14 @@ function AppContent() {
 
   return (
     <div id="smooth-wrapper" style={{ background: 'var(--bg)', color: 'var(--text)', position: 'relative' }}>
-      {/* 0. Custom Interactive Cursor */}
-      <Cursor />
-
-      {/* 1. Header with Scroll Progress & Auto-Hide */}
       <Navbar />
 
       <div id="smooth-content">
         <main id="main">
-          {renderCurrentPage()}
+          <Suspense fallback={<RouteSkeleton />}>
+            {renderCurrentPage()}
+          </Suspense>
         </main>
-
-        {/* 10. Global Footer & Regulatory Compliance */}
         <Footer />
       </div>
     </div>

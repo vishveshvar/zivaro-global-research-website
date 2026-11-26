@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowUp, X, ShieldCheck, Mail, Phone, MapPin } from 'lucide-react';
+import { ArrowUp, X, ShieldCheck, Mail, Phone, MapPin, Linkedin } from 'lucide-react';
 
 export default function Footer() {
   const [legalModal, setLegalModal] = useState(null);
@@ -19,41 +19,70 @@ export default function Footer() {
   }, [legalModal]);
 
   return (
-    <footer className="footer" style={{ borderTop: '1px solid var(--line)', background: '#FFFFFF', padding: '64px 0 36px' }}>
-      <div className="wrap">
+    <footer
+      className="footer zivaro-grad-radial-navy relative"
+      style={{
+        color: '#DCE3EC',
+        padding: '64px 0 36px',
+      }}
+    >
+      {/* Crisp 2px Horizontal Gold Gradient Divider */}
+      <div
+        aria-hidden="true"
+        className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#C8A24D] to-transparent pointer-events-none z-10"
+      />
+      <div className="wrap relative z-10">
         {/* Top Editorial Row */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '48px', paddingBottom: '48px', borderBottom: '1px solid var(--line)' }}>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+            gap: '48px',
+            paddingBottom: '48px',
+            borderBottom: '1px solid #1E3A5F',
+          }}
+        >
           {/* Brand Col */}
           <div>
-            <a href="#top" aria-label="Zivaro Global Research" style={{ display: 'inline-block', marginBottom: '16px' }}>
+            <a
+              href="#top"
+              aria-label="Zivaro Global Research"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                background: '#FFFFFF',
+                padding: '8px 14px',
+                borderRadius: '12px',
+                marginBottom: '18px',
+              }}
+            >
               <img
-                src="/assets/img/logo-dark-sm.png"
+                src="/assets/img/logo-dark.webp"
                 alt="Zivaro Global Research"
                 width="600"
-                height="186"
-                style={{ height: '32px', width: 'auto' }}
-                onError={(e) => {
-                  e.currentTarget.src = '/assests/logo-dark-sm.png';
-                }}
+                height="242"
+                loading="lazy"
+                decoding="async"
+                style={{ height: '30px', width: 'auto' }}
               />
             </a>
-            <p style={{ fontSize: '0.92rem', color: 'var(--text)', lineHeight: '1.6', maxWidth: '36ch', marginBottom: '20px' }}>
-              A specialized corporate market intelligence firm delivering verified primary research, competitive forensics, and strategic growth frameworks to global leadership teams.
+            <p style={{ fontSize: '0.92rem', color: '#DCE3EC', lineHeight: '1.6', maxWidth: '36ch', marginBottom: '20px' }}>
+              Healthcare &amp; B2B market intelligence, strategic research, advanced analytics, and advisory solutions across the GCC, Middle East, and APAC.
             </p>
-            <div style={{ fontSize: '0.85rem', color: 'var(--muted)', display: 'grid', gap: '8px' }}>
+            <div style={{ fontSize: '0.85rem', color: '#DCE3EC', display: 'grid', gap: '10px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <MapPin style={{ width: '14px', height: '14px', color: 'var(--cyan)' }} />
-                <span>Chennai, India (HQ) · Bengaluru · Abu Dhabi</span>
+                <MapPin style={{ width: '14px', height: '14px', color: '#C8A24D', flexShrink: 0 }} />
+                <span>India HQ (Chennai &amp; Bengaluru) · Dubai, UAE</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Mail style={{ width: '14px', height: '14px', color: 'var(--cyan)' }} />
-                <a href="mailto:sales@zivaroresearch.com" style={{ color: 'var(--navy)', fontWeight: '600' }}>
+                <Mail style={{ width: '14px', height: '14px', color: '#C8A24D', flexShrink: 0 }} />
+                <a href="mailto:sales@zivaroresearch.com" style={{ color: '#FFFFFF', fontWeight: '600' }}>
                   sales@zivaroresearch.com
                 </a>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Phone style={{ width: '14px', height: '14px', color: 'var(--cyan)' }} />
-                <a href="tel:+919962341868" style={{ color: 'var(--navy)', fontWeight: '600' }}>
+                <Phone style={{ width: '14px', height: '14px', color: '#C8A24D', flexShrink: 0 }} />
+                <a href="tel:+919962341868" style={{ color: '#FFFFFF', fontWeight: '600' }}>
                   +91 9962341868
                 </a>
               </div>
@@ -62,55 +91,55 @@ export default function Footer() {
 
           {/* Quick Nav */}
           <div>
-            <h4 style={{ fontSize: '0.76rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--navy)', marginBottom: '16px' }}>
+            <h4 style={{ fontSize: '0.76rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: '#C8A24D', marginBottom: '16px' }}>
               Navigation
             </h4>
-            <ul style={{ display: 'grid', gap: '10px', fontSize: '0.9rem', color: 'var(--text)' }}>
-              <li><a href="#services" style={{ transition: 'color 0.2s' }}>Capabilities &amp; Services</a></li>
-              <li><a href="#expertise" style={{ transition: 'color 0.2s' }}>Industry Verticals</a></li>
-              <li><a href="#process" style={{ transition: 'color 0.2s' }}>Methodology Framework</a></li>
-              <li><a href="#work" style={{ transition: 'color 0.2s' }}>Case Studies &amp; Insights</a></li>
-              <li><a href="#leadership" style={{ transition: 'color 0.2s' }}>Leadership Team</a></li>
-              <li><a href="#contact" style={{ transition: 'color 0.2s' }}>Direct Briefing</a></li>
+            <ul style={{ display: 'grid', gap: '10px', fontSize: '0.9rem', color: '#DCE3EC' }}>
+              <li><a href="/about" className="hover:text-[#C8A24D] transition-colors">About</a></li>
+              <li><a href="/services" className="hover:text-[#C8A24D] transition-colors">Capabilities</a></li>
+              <li><a href="/industries" className="hover:text-[#C8A24D] transition-colors">Sectors</a></li>
+              <li><a href="/#geographic-reach" className="hover:text-[#C8A24D] transition-colors">Markets</a></li>
+              <li><a href="/join-our-panel" className="hover:text-[#C8A24D] transition-colors">Join Panel</a></li>
+              <li><a href="/contact" className="hover:text-[#C8A24D] transition-colors">Contact</a></li>
             </ul>
           </div>
 
           {/* Core Capabilities */}
           <div>
-            <h4 style={{ fontSize: '0.76rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--navy)', marginBottom: '16px' }}>
+            <h4 style={{ fontSize: '0.76rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: '#C8A24D', marginBottom: '16px' }}>
               Research Practice Areas
             </h4>
-            <ul style={{ display: 'grid', gap: '10px', fontSize: '0.9rem', color: 'var(--text)' }}>
-              <li>Market Entry Studies</li>
-              <li>Brand Awareness &amp; Perception</li>
-              <li>Consumer Behavior &amp; Satisfaction</li>
-              <li>Product &amp; Concept Testing</li>
-              <li>Competitive Intelligence</li>
-              <li>Data Analytics &amp; Reporting</li>
+            <ul style={{ display: 'grid', gap: '10px', fontSize: '0.9rem', color: '#DCE3EC' }}>
+              <li>Pharmaceutical Market Intelligence</li>
+              <li>Healthcare Professional Research</li>
+              <li>Patient Insights &amp; Experience</li>
+              <li>Medical Device &amp; Diagnostics</li>
+              <li>Market Opportunity &amp; Entry Strategy</li>
+              <li>B2B Customer Experience &amp; Analytics</li>
             </ul>
           </div>
 
           {/* Compliance & Standards */}
           <div>
-            <h4 style={{ fontSize: '0.76rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--navy)', marginBottom: '16px' }}>
+            <h4 style={{ fontSize: '0.76rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: '#C8A24D', marginBottom: '16px' }}>
               Governance &amp; Privacy
             </h4>
-            <p style={{ fontSize: '0.86rem', color: 'var(--muted)', lineHeight: '1.6', marginBottom: '16px' }}>
+            <p style={{ fontSize: '0.86rem', color: '#DCE3EC', lineHeight: '1.6', marginBottom: '16px' }}>
               All methodologies comply with strict ESOMAR ethics, GDPR/CCPA standards, and rigorous GPS &amp; digital respondent validation.
             </p>
             <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
               <button
                 type="button"
                 onClick={() => setLegalModal('privacy')}
-                style={{ fontSize: '0.84rem', color: 'var(--cyan-700)', textDecoration: 'underline' }}
+                style={{ fontSize: '0.84rem', color: '#DFBE6F', textDecoration: 'underline' }}
               >
                 Privacy Policy
               </button>
-              <span style={{ color: 'var(--line)' }}>•</span>
+              <span style={{ color: '#1E3A5F' }}>•</span>
               <button
                 type="button"
                 onClick={() => setLegalModal('terms')}
-                style={{ fontSize: '0.84rem', color: 'var(--cyan-700)', textDecoration: 'underline' }}
+                style={{ fontSize: '0.84rem', color: '#DFBE6F', textDecoration: 'underline' }}
               >
                 Terms of Use
               </button>
@@ -119,33 +148,61 @@ export default function Footer() {
               <button
                 type="button"
                 onClick={scrollToTop}
-                className="btn btn-secondary btn-sm"
+                className="btn btn-sm"
                 data-magnetic
-                style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  background: '#122B4D',
+                  color: '#FFFFFF',
+                  border: '1px solid #1E3A5F',
+                }}
               >
                 <span>Back to top</span>
-                <ArrowUp style={{ width: '14px', height: '14px' }} />
+                <ArrowUp style={{ width: '14px', height: '14px', color: '#C8A24D' }} />
               </button>
             </div>
           </div>
         </div>
 
         {/* Bottom Bar */}
-        <div className="row" style={{ paddingTop: '24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px', flexWrap: 'wrap' }}>
-          <div style={{ fontSize: '0.85rem', color: 'var(--muted)' }}>
+        <div
+          className="row"
+          style={{
+            paddingTop: '24px',
+            borderTop: 'none',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '16px',
+            flexWrap: 'wrap',
+          }}
+        >
+          <div style={{ fontSize: '0.85rem', color: '#DCE3EC' }}>
             © {new Date().getFullYear()} Zivaro Global Research Pvt. Ltd. All rights reserved.
           </div>
-          <div style={{ fontSize: '0.85rem', color: 'var(--muted)' }}>
-            Quality-driven insights. Boundary-free thinking.
+          <div style={{ fontSize: '0.85rem', color: '#C8A24D', fontWeight: 500 }}>
+            Empowering Healthcare &amp; Business Decisions Through Intelligence. | India · Dubai · GCC · Middle East · APAC
           </div>
           <div>
             <a
               href="https://www.linkedin.com/company/zivaro-global-research/"
               target="_blank"
               rel="noopener noreferrer"
-              style={{ fontSize: '0.85rem', fontWeight: '600', color: 'var(--navy)', textDecoration: 'underline' }}
+              aria-label="Zivaro Global Research on LinkedIn"
+              style={{
+                fontSize: '0.85rem',
+                fontWeight: '600',
+                color: '#FFFFFF',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+              }}
+              className="hover:text-[#C8A24D] transition-colors"
             >
-              LinkedIn ↗
+              <Linkedin style={{ width: '16px', height: '16px', color: '#C8A24D' }} />
+              <span>LinkedIn</span>
             </a>
           </div>
         </div>
@@ -160,7 +217,7 @@ export default function Footer() {
             position: 'fixed',
             inset: 0,
             zIndex: 500,
-            background: 'rgba(2, 19, 38, 0.7)',
+            background: 'rgba(8, 22, 43, 0.82)',
             backdropFilter: 'blur(8px)',
             display: 'flex',
             alignItems: 'center',
@@ -179,7 +236,7 @@ export default function Footer() {
               overflowY: 'auto',
               padding: '36px',
               position: 'relative',
-              boxShadow: '0 30px 60px -20px rgba(2, 19, 38, 0.4)',
+              boxShadow: '0 30px 60px -20px rgba(8, 22, 43, 0.5)',
             }}
             onClick={(e) => e.stopPropagation()}
           >

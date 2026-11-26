@@ -1,101 +1,76 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { ArrowRight, Stethoscope, Building2 } from 'lucide-react';
 import { gsap, isReducedMotion } from '../utils/gsap';
 
+const PRACTICES = [
+  {
+    key: 'healthcare',
+    num: 'Practice 01',
+    tabLabel: 'Healthcare & Life Sciences',
+    count: '10 Client Types',
+    icon: Stethoscope,
+    title: 'Healthcare & Life Sciences',
+    description:
+      'Partnering across the product, patient, and provider lifecycle—from physician engagement and market access to clinical outcomes.',
+    image: '/assets/img/who-healthcare-lab.webp',
+    imageAlt: 'Healthcare & Life Sciences research specialists in modern laboratory',
+    imageCaption: 'Pharmaceutical, MedTech & Provider Intelligence',
+    items: [
+      'Global Pharmaceutical Companies',
+      'Regional Pharmaceutical Manufacturers',
+      'Biotechnology Organizations',
+      'Medical Device Manufacturers',
+      'Healthcare Technology Providers',
+      'Hospitals and Healthcare Networks',
+      'Health Insurance Providers',
+      'Government Health Authorities',
+      'Public Health Institutions',
+      'Healthcare Investors',
+    ],
+  },
+  {
+    key: 'b2b',
+    num: 'Practice 02',
+    tabLabel: 'B2B Markets & Enterprise',
+    count: '10 Sectors',
+    icon: Building2,
+    title: 'B2B Markets & Enterprise Intelligence',
+    description:
+      'Actionable B2B intelligence across 10 core sectors to evaluate market opportunities, customer experience, and enterprise growth.',
+    image: '/assets/img/who-b2b-boardroom.webp',
+    imageAlt: 'Executive B2B strategy boardroom overlooking Dubai skyline',
+    imageCaption: 'Enterprise Decision-Makers & Institutional Advisory',
+    items: [
+      'Technology & Software',
+      'Financial Services',
+      'Telecommunications',
+      'Manufacturing',
+      'Industrial Markets',
+      'Logistics & Supply Chain',
+      'Professional Services',
+      'Government & Public Sector',
+      'Education',
+      'Energy & Infrastructure',
+    ],
+  },
+];
+
+const MARQUEE_SECTORS = [
+  ...PRACTICES[0].items,
+  ...PRACTICES[1].items,
+];
+
 export default function Industries() {
-  const [activePanel, setActivePanel] = useState(0);
+  const [activeTab, setActiveTab] = useState('healthcare');
   const sectionRef = useRef(null);
   const marqueeRef = useRef(null);
 
-  const practicePanels = [
-    {
-      num: '01',
-      k: 'Life Sciences',
-      title: 'Healthcare & Pharmaceuticals',
-      headline: 'Across the Clinical & Care Pathway',
-      description: 'Navigating clinical innovation, patient journey dynamics, healthcare regulatory pathways, and payer reimbursement environments.',
-      image: '/assets/img/clinical research laboratory.jpg',
-      fallbackImage: '/assests/clinical research laboratory.jpg',
-      points: [
-        'HCP panels & specialist physician recruitment',
-        'Pharma, biotech and medical device commercialization',
-        'Patient journey modeling & digital health integration',
-      ],
-    },
-    {
-      num: '02',
-      k: 'Consumer Goods',
-      title: 'FMCG & Retail',
-      headline: 'Decoding the Omnichannel Buyer',
-      description: 'Rapidly shifting point-of-sale paradigms, omnichannel consumer habits, category management, and private label penetration.',
-      image: '/assets/img/FMCG-Retail.jpg',
-      fallbackImage: '/assests/FMCG-Retail.jpg',
-      points: [
-        'Brand, advertising and concept testing',
-        'Customer experience, loyalty and basket analytics',
-        'E-commerce penetration and lifestyle shift trackers',
-      ],
-    },
-    {
-      num: '03',
-      k: 'Enterprise & Trade',
-      title: 'B2B Market Intelligence',
-      headline: 'High-Stake Decision Makers, Reached',
-      description: 'High-stake organizational procurement dynamics, enterprise buying centers, distributor ecosystems, and competitive supply networks.',
-      image: '/assets/img/B2B-Market-Intelligence.jpg',
-      fallbackImage: '/assests/B2B-Market-Intelligence.jpg',
-      points: [
-        'C-suite, functional heads and procurement directors',
-        'Distributor and channel partner benchmarking',
-        'Supply chain resilience and vulnerability mapping',
-      ],
-    },
-    {
-      num: '04',
-      k: 'Fintech & BFSI',
-      title: 'Banking & Financial Services',
-      headline: 'Capital Dynamics & Digital Trust',
-      description: 'Institutional fintech disruptions, retail banking evolution, wealth management behavioral trends, and cross-border payment flows.',
-      image: '/assets/img/Banking-Finance.jpeg',
-      fallbackImage: '/assests/Banking-Finance.jpeg',
-      points: [
-        'Retail banking NPS and churn predictors',
-        'Cross-border payments and remittance behavior',
-        'Wealth management and institutional asset allocation',
-      ],
-    },
-    {
-      num: '05',
-      k: 'High-Tech',
-      title: 'Technology & Telecommunications',
-      headline: 'Cloud, Infrastructure & AI Adoption',
-      description: 'Next-generation cloud infrastructure, enterprise SaaS adoption cycles, 5G monetization, and AI integration roadmaps.',
-      image: '/assets/img/Technology-Telecommunications.jpeg',
-      fallbackImage: '/assests/Technology-Telecommunications.jpeg',
-      points: [
-        'Enterprise software evaluation and buying cycles',
-        'Telecom infrastructure and 5G enterprise use cases',
-        'Generative AI and automated workflow readiness',
-      ],
-    },
-  ];
-
-  const all11Sectors = [
-    'Healthcare & Pharmaceuticals',
-    'B2B Market Intelligence',
-    'FMCG & Retail',
-    'Banking & Financial Services',
-    'Technology & Telecommunications',
-    'Energy & Utilities',
-    'Automobiles & Mobility',
-    'Cosmetics & Luxury Goods',
-    'Education & E-Learning',
-    'Travel & Hospitality',
-    'Media & Entertainment',
-  ];
+  const currentPractice = PRACTICES.find((p) => p.key === activeTab) || PRACTICES[0];
 
   useEffect(() => {
     const reduce = isReducedMotion();
     const marquee = marqueeRef.current;
+    let cleanupMarquee = null;
 
     const ctx = gsap.context(() => {
       if (!reduce) {
@@ -115,23 +90,6 @@ export default function Industries() {
             },
           }
         );
-
-        gsap.fromTo(
-          '.panels > .panel',
-          { opacity: 0, y: 28 },
-          {
-            opacity: 1,
-            y: 0,
-            stagger: 0.07,
-            duration: 0.8,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: '.panels',
-              start: 'top 85%',
-              once: true,
-            },
-          }
-        );
       }
 
       if (marquee && !reduce) {
@@ -140,7 +98,7 @@ export default function Industries() {
           const tween = gsap.fromTo(
             track,
             { xPercent: 0 },
-            { xPercent: -50, duration: 42, ease: 'none', repeat: -1 }
+            { xPercent: -50, duration: 46, ease: 'none', repeat: -1 }
           );
 
           const handleMouseEnter = () => gsap.to(tween, { timeScale: 0.25, duration: 0.5 });
@@ -148,86 +106,170 @@ export default function Industries() {
 
           marquee.addEventListener('mouseenter', handleMouseEnter);
           marquee.addEventListener('mouseleave', handleMouseLeave);
+
+          let inView = true;
+          const syncPlayback = () => {
+            if (!inView || document.hidden) {
+              tween.pause();
+            } else {
+              tween.play();
+            }
+          };
+
+          const io = new IntersectionObserver(
+            ([entry]) => {
+              inView = Boolean(entry?.isIntersecting);
+              syncPlayback();
+            },
+            { threshold: 0.01 }
+          );
+          io.observe(marquee);
+
+          const onVisibility = () => syncPlayback();
+          document.addEventListener('visibilitychange', onVisibility);
+          syncPlayback();
+
+          cleanupMarquee = () => {
+            marquee.removeEventListener('mouseenter', handleMouseEnter);
+            marquee.removeEventListener('mouseleave', handleMouseLeave);
+            io.disconnect();
+            document.removeEventListener('visibilitychange', onVisibility);
+          };
         }
       }
     }, sectionRef);
 
-    return () => ctx.revert();
+    return () => {
+      cleanupMarquee?.();
+      ctx.revert();
+    };
   }, []);
 
   return (
-    <section className="section section-soft has-marquee" id="expertise" ref={sectionRef}>
+    <section className="section zivaro-grad-mist has-marquee" id="expertise" ref={sectionRef}>
       <div className="wrap">
-        
-        {/* Section Header */}
+        {/* Section Header + Practice Toggle Tabs */}
         <div className="section-head">
           <div>
-            <span className="eyebrow">Expertise</span>
-            <h2 className="t1">Sector-Specific Intelligence & Expertise</h2>
+            <span className="eyebrow !bg-white/85 border border-[#C8A24D]/35">Who We Serve</span>
+            <h2 className="t1">Healthcare &amp; B2B Sector Intelligence</h2>
           </div>
-          <p className="lead">
-            We bring a global mindset to local challenges across key economic sectors. Specialized domain teams share the same quality checks, verified panels, and project directors.
-          </p>
+          <div className="flex flex-col sm:items-end gap-4">
+            <p className="lead">
+              Dedicated research practices tailored to clinical ecosystems and high-stakes B2B enterprise markets.
+            </p>
+            <div className="inline-flex p-1 rounded-xl bg-white border border-[#DCE3EC] shadow-sm gap-1">
+              {PRACTICES.map((pr) => {
+                const IconComp = pr.icon;
+                const isActive = activeTab === pr.key;
+                return (
+                  <button
+                    key={pr.key}
+                    type="button"
+                    onClick={() => setActiveTab(pr.key)}
+                    className={`px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-[13px] font-semibold transition-colors duration-200 inline-flex items-center gap-2 ${
+                      isActive
+                        ? 'bg-[#0B1F3A] text-white shadow-sm'
+                        : 'text-[#475569] hover:text-[#0B1F3A] hover:bg-[#F6F8FB]'
+                    }`}
+                  >
+                    <IconComp className={`w-3.5 h-3.5 ${isActive ? 'text-[#C8A24D]' : 'text-[#8F6F28]'}`} />
+                    <span>{pr.tabLabel}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
 
-        {/* Expanding Panels Accordion */}
-        <div className="panels">
-          {practicePanels.map((panel, idx) => {
-            const isOpen = activePanel === idx;
-
-            return (
-              <article
-                key={panel.num}
-                className={`panel ${isOpen ? 'is-open' : ''}`}
-                data-cursor="View"
-                onClick={() => setActivePanel(idx)}
-                onMouseEnter={() => setActivePanel(idx)}
-              >
+        {/* Clean Interactive Split Practice Showcase (Visual Card + Compact Chips) */}
+        <div className="zivaro-hairline-card hover:-translate-y-1 rounded-3xl bg-white p-5 sm:p-8 shadow-[0_18px_45px_-20px_rgba(11,31,58,0.1)]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+            {/* Editorial Visual with Dark Blue Scrim & Hover Zoom */}
+            <div className="lg:col-span-6">
+              <div className="relative aspect-[16/9] lg:aspect-auto lg:h-[380px] rounded-xl overflow-hidden group border border-[#DCE3EC]">
                 <img
-                  src={panel.image}
-                  alt={panel.title}
-                  width="1200"
-                  height="800"
+                  src={currentPractice.image}
+                  alt={currentPractice.imageAlt}
+                  width="800"
+                  height="447"
                   loading="lazy"
-                  onError={(e) => {
-                    if (panel.fallbackImage) {
-                      e.currentTarget.src = panel.fallbackImage;
-                    }
-                  }}
+                  decoding="async"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-
-                {/* Collapsed Tab */}
-                <span className="panel-tab">
-                  <b>{panel.num}</b>
-                  <span>{panel.title}</span>
-                </span>
-
-                {/* Expanded Body */}
-                <div className="panel-body">
-                  <p className="k">{panel.k}</p>
-                  <h3>{panel.title}</h3>
-                  <p>{panel.description}</p>
-                  <ul>
-                    {panel.points.map((pt, pIdx) => (
-                      <li key={pIdx}>{pt}</li>
-                    ))}
-                  </ul>
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/75 via-[#0B1F3A]/20 to-transparent"
+                />
+                <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
+                  <div>
+                    <span className="inline-block text-[11px] font-bold uppercase tracking-widest text-[#DFBE6F] mb-1">
+                      {currentPractice.num} · {currentPractice.count}
+                    </span>
+                    <p className="text-white text-sm sm:text-base font-semibold">
+                      {currentPractice.imageCaption}
+                    </p>
+                  </div>
                 </div>
-              </article>
-            );
-          })}
-        </div>
+              </div>
+            </div>
 
+            {/* Scannable Practice Copy & Compact Chips */}
+            <div className="lg:col-span-6 flex flex-col justify-between space-y-5">
+              <div>
+                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F9F5EB] border border-[#DCE3EC] text-[#8F6F28] text-[11px] font-bold uppercase tracking-widest mb-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#C8A24D]" />
+                  {currentPractice.num}
+                </span>
+                <h3 className="text-2xl sm:text-3xl font-bold text-[#0B1F3A] tracking-tight mb-2.5">
+                  {currentPractice.title}
+                </h3>
+                <p className="text-sm sm:text-base text-[#475569] leading-relaxed max-w-xl">
+                  {currentPractice.description}
+                </p>
+              </div>
+
+              {/* Compact Sector / Client Type Chips */}
+              <div className="flex flex-wrap gap-2">
+                {currentPractice.items.map((item) => (
+                  <span
+                    key={item}
+                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#F6F8FB] border border-[#DCE3EC] text-xs sm:text-[13px] font-medium text-[#0B1F3A]"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#C8A24D] shrink-0" />
+                    <span>{item}</span>
+                  </span>
+                ))}
+              </div>
+
+              <div className="pt-2 flex items-center justify-between border-t border-[#DCE3EC]">
+                <a
+                  href="/industries"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#0B1F3A] hover:text-[#8F6F28] transition-colors"
+                >
+                  <span>View Full Practice</span>
+                  <ArrowRight className="w-4 h-4 text-[#C8A24D]" />
+                </a>
+                <a
+                  href="/contact"
+                  className="text-xs font-semibold uppercase tracking-wider text-[#8F6F28] hover:text-[#0B1F3A] transition-colors"
+                >
+                  Request Sector Credentials →
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
-      {/* Infinite Horizontal Marquee Ticker covering all 11 sectors */}
-      <div ref={marqueeRef} className="marquee" aria-hidden="true">
+      {/* Infinite Horizontal Marquee Ticker */}
+      <div ref={marqueeRef} className="marquee">
         <div className="marquee-track">
-          {all11Sectors.map((sector, sIdx) => (
+          {MARQUEE_SECTORS.map((sector, sIdx) => (
             <span key={sIdx}>{sector}</span>
           ))}
-          {all11Sectors.map((sector, sIdx) => (
-            <span key={`dup-${sIdx}`}>{sector}</span>
+          {MARQUEE_SECTORS.map((sector, sIdx) => (
+            <span key={`dup-${sIdx}`} aria-hidden="true">{sector}</span>
           ))}
         </div>
       </div>

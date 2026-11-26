@@ -1,78 +1,149 @@
-import React from 'react';
-import { StickyScroll } from './ui/sticky-scroll-reveal';
+import React, { Suspense, lazy } from 'react';
+
+const StickyScroll = lazy(() =>
+  import('./ui/sticky-scroll-reveal').then((mod) => ({ default: mod.StickyScroll }))
+);
 
 const SERVICES_DATA = [
   {
-    title: 'Market Entry Studies',
-    description: 'Assess new markets, understand local regulations, and identify growth opportunities before entering a new region.',
-    image: '/assets/img/Market Entry Studies.jpg',
-    alt: 'Market Entry Studies — Assessing new markets, regulations, and growth opportunities',
-    background: '#FFFFFF', // Warm white
-    panelBg: '#F8FAFC',
-    accent: '#65BFFF',
+    category: 'Healthcare Research & Intelligence',
+    title: 'Pharmaceutical Market Intelligence',
+    description: 'Decode therapy evolution, prescribing behavior, brand positioning, and launch readiness across regional pharma markets.',
+    points: [
+      'Market dynamics & demand',
+      'Brand performance',
+      'Physician prescribing',
+      'Treatment pathways',
+      'Launch readiness',
+      'Competitive landscape',
+    ],
+    image: '/assets/img/svc-pharma-intel.webp',
+    alt: 'Pharmaceutical Market Intelligence — Sterile clinical vial development',
+    background: '#FFFFFF',
+    panelBg: '#F6F8FB',
+    accent: '#C8A24D',
   },
   {
-    title: 'Brand Awareness & Perception',
-    description: 'Discover how customers see your brand and how it compares with competitors.',
-    image: '/assets/img/Brand Awareness.jpg',
-    alt: 'Brand Awareness & Perception — Discovering customer brand perception and competitive benchmarks',
-    background: '#EAF4FC', // Pale ice blue
-    panelBg: '#E1EEF8',
-    accent: '#071B33',
+    category: 'Healthcare Research & Intelligence',
+    title: 'Healthcare Professional Research',
+    description: 'Engage GPs, specialists, surgeons, pharmacists, and clinical leaders on treatment decisions and adoption.',
+    points: [
+      'General Practitioners',
+      'Specialists & Surgeons',
+      'Nurses & Pharmacists',
+      'Hospital Administrators',
+      'Clinical Leaders',
+    ],
+    image: '/assets/img/svc-hcp-research.webp',
+    alt: 'Healthcare Professional Research — Specialist physician reviewing clinical analytics',
+    background: '#F6F8FB',
+    panelBg: '#FFFFFF',
+    accent: '#0B1F3A',
   },
   {
-    title: 'Consumer Satisfaction',
-    description: 'Understand customer experiences, identify pain points, and improve satisfaction and retention.',
-    image: '/assets/img/Consumer Satisfaction.jpg',
-    alt: 'Consumer Satisfaction — Analyzing customer journeys, pain points, and retention drivers',
-    background: '#F1F5F9', // Subtle cool grey
-    panelBg: '#E9EFF5',
-    accent: '#65BFFF',
+    category: 'Healthcare Research & Intelligence',
+    title: 'Patient Insights & Experience Research',
+    description: 'Map diagnostic journeys, treatment adherence, unmet medical needs, and quality-of-life outcomes to elevate care.',
+    points: [
+      'Disease awareness',
+      'Diagnostic journeys',
+      'Therapy adherence',
+      'Unmet medical needs',
+      'Quality-of-life outcomes',
+      'Accessibility barriers',
+    ],
+    image: '/assets/img/svc-patient-insights.webp',
+    alt: 'Patient Insights & Experience Research — Empathetic hospital consultation',
+    background: '#F9F5EB',
+    panelBg: '#FFFFFF',
+    accent: '#C8A24D',
   },
   {
-    title: 'Product Concept Testing',
-    description: 'Test new ideas and understand customer needs before launch.',
-    image: '/assets/img/Product Concept Testing.jpg',
-    alt: 'Product Concept Testing — Validating new product concepts and customer needs before launch',
-    background: '#F8FAFC', // Soft off-white
-    panelBg: '#EDF2F7',
-    accent: '#8293A8',
+    category: 'Healthcare Research & Intelligence',
+    title: 'Medical Device & Diagnostics Research',
+    description: 'Evaluate clinical acceptance, procurement dynamics, usability, and adoption barriers for medical technologies.',
+    points: [
+      'Adoption barriers',
+      'Clinical acceptance',
+      'Procurement dynamics',
+      'Product usability',
+      'Competitive positioning',
+    ],
+    image: '/assets/img/svc-medtech-diagnostics.webp',
+    alt: 'Medical Device & Diagnostics Research — Advanced clinical imaging suite',
+    background: '#FFFFFF',
+    panelBg: '#F6F8FB',
+    accent: '#8F6F28',
   },
   {
+    category: 'B2B Market Intelligence',
+    title: 'Market Opportunity Assessment',
+    description: 'Quantify market size, customer demand, regulatory barriers, and growth potential to guide capital allocation.',
+    points: [
+      'Market size & growth',
+      'Competitive intensity',
+      'Customer demand',
+      'Industry trends',
+      'Barriers to entry',
+      'Regulatory factors',
+    ],
+    image: '/assets/img/svc-market-opportunity.webp',
+    alt: 'Market Opportunity Assessment — Executive financial and market workspace',
+    background: '#F6F8FB',
+    panelBg: '#FFFFFF',
+    accent: '#0B1F3A',
+  },
+  {
+    category: 'B2B Market Intelligence',
+    title: 'Market Entry & Expansion Strategy',
+    description: 'Assess target segments, route-to-market models, and local dynamics for expansion across GCC and APAC.',
+    points: [
+      'Target segments',
+      'Competitive environments',
+      'Route-to-market models',
+      'Partnership opportunities',
+      'Market readiness',
+    ],
+    image: '/assets/img/svc-market-entry.webp',
+    alt: 'Market Entry & Expansion Strategy — Commercial skyline across GCC and APAC',
+    background: '#F9F5EB',
+    panelBg: '#FFFFFF',
+    accent: '#C8A24D',
+  },
+  {
+    category: 'B2B Market Intelligence',
+    title: 'Customer Experience & Satisfaction Research',
+    description: 'Measure enterprise satisfaction, loyalty, advocacy, and customer effort to drive measurable retention gains.',
+    points: [
+      'Satisfaction & loyalty',
+      'Advocacy drivers',
+      'Service quality',
+      'Customer effort',
+      'Relationship strength',
+    ],
+    image: '/assets/img/svc-customer-experience.webp',
+    alt: 'Customer Experience & Satisfaction Research — Executive client advisory workshop',
+    background: '#FFFFFF',
+    panelBg: '#F6F8FB',
+    accent: '#0B1F3A',
+  },
+  {
+    category: 'B2B Market Intelligence',
     title: 'Competitive Intelligence',
-    description: 'Understand competitors, market trends, and opportunities to stand out.',
-    image: '/assets/img/Competitive Intelligence.jpg',
-    alt: 'Competitive Intelligence — Benchmarking competitors, market signals, and strategic positioning',
-    background: '#F7F9FC', // Soft off-white
-    panelBg: '#EEF2F6',
-    accent: '#071B33',
-  },
-  {
-    title: 'Pricing & Positioning',
-    description: 'Evaluate pricing strategies and find the right position in your market.',
-    image: '/assets/img/Pricing & Positioning.jpg',
-    alt: 'Pricing & Positioning — Evaluating pricing elasticity and optimal market positioning',
-    background: '#E6F2FB', // Pale ice blue
-    panelBg: '#DCEBF7',
-    accent: '#65BFFF',
-  },
-  {
-    title: 'Data Analytics & Reporting',
-    description: 'Turn research data into clear findings and practical business decisions.',
-    image: '/assets/img/Data Analytics & Reporting.jpg',
-    alt: 'Data Analytics & Reporting — Transforming research data into actionable findings and decisions',
-    background: '#F1F5F9', // Subtle cool grey
-    panelBg: '#EAEFF5',
-    accent: '#071B33',
-  },
-  {
-    title: 'Tracking & Panel Research',
-    description: 'Track changing customer opinions, behaviours, and market trends over time.',
-    image: '/assets/img/Tracking & Panel Research.jpg',
-    alt: 'Tracking & Panel Research — Tracking longitudinal customer sentiment and panel trends over time',
-    background: '#EAF4FC', // Pale ice blue
-    panelBg: '#E0EEF8',
-    accent: '#65BFFF',
+    description: 'Track competitor positioning, product strengths, and emerging disruptions to stay ahead in fast-moving markets.',
+    points: [
+      'Competitor strategies',
+      'Market positioning',
+      'Product strengths',
+      'Customer perceptions',
+      'Emerging threats',
+      'Industry disruption',
+    ],
+    image: '/assets/img/svc-competitive-intel.webp',
+    alt: 'Competitive Intelligence — Strategic intelligence briefing suite',
+    background: '#F6F8FB',
+    panelBg: '#FFFFFF',
+    accent: '#C8A24D',
   },
 ];
 
@@ -84,12 +155,19 @@ function ServiceVisualPanel({ item }) {
         background: item.panelBg || '#FFFFFF',
       }}
     >
-      <div className="relative w-full h-full overflow-hidden rounded-xl shadow-sm">
+      <div className="relative w-full h-full aspect-[4/3] overflow-hidden rounded-xl shadow-sm group">
         <img
           src={item.image}
           alt={item.alt}
-          className="w-full h-full object-cover transition-transform duration-700 ease-out hover:scale-102"
-          loading="eager"
+          width="800"
+          height="597"
+          className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+          loading="lazy"
+          decoding="async"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/45 via-[#0B1F3A]/10 to-transparent"
         />
       </div>
     </div>
@@ -97,8 +175,10 @@ function ServiceVisualPanel({ item }) {
 }
 
 const content = SERVICES_DATA.map((item) => ({
+  category: item.category,
   title: item.title,
   description: item.description,
+  points: item.points,
   background: item.background,
   content: <ServiceVisualPanel item={item} />,
 }));
@@ -122,11 +202,23 @@ export default function Services() {
             <span className="eyebrow">What We Do</span>
             <h2 className="t1">Our Research Capabilities</h2>
           </div>
+          <div className="flex lg:justify-end">
+            <a href="/services" className="btn btn-secondary btn-sm">
+              <span>View All Services</span>
+              <span className="arr" aria-hidden="true">→</span>
+            </a>
+          </div>
         </div>
 
-        {/* Aceternity UI Sticky Scroll Reveal Implementation */}
-        <div className="w-full">
-          <StickyScroll content={content} />
+        {/* Lazy-loaded Sticky Scroll Reveal */}
+        <div className="w-full min-h-[460px]">
+          <Suspense
+            fallback={
+              <div className="w-full h-[460px] rounded-3xl bg-[#F6F8FB] border border-[#DCE3EC] animate-pulse" />
+            }
+          >
+            <StickyScroll content={content} />
+          </Suspense>
         </div>
       </div>
     </section>

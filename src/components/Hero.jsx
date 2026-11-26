@@ -1,35 +1,9 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { gsap, ScrollTrigger, isReducedMotion, isFinePointer } from '../utils/gsap';
-import BrandHealthCard from './BrandHealthCard';
-
-const CYCLING_SECTORS = [
-  'healthcare & life sciences',
-  'consumer brands & retail',
-  'B2B & technology markets',
-  'cross-border intelligence',
-];
+import React, { useEffect, useRef } from 'react';
+import { gsap, isReducedMotion } from '../utils/gsap';
 
 export default function Hero() {
   const heroRef = useRef(null);
   const canvasRef = useRef(null);
-  const boardRef = useRef(null);
-
-  const [cycleIndex, setCycleIndex] = useState(0);
-  const [cycleFading, setCycleFading] = useState(false);
-
-  useEffect(() => {
-    if (isReducedMotion()) return;
-
-    const timer = setInterval(() => {
-      setCycleFading(true);
-      setTimeout(() => {
-        setCycleIndex((prev) => (prev + 1) % CYCLING_SECTORS.length);
-        setCycleFading(false);
-      }, 350);
-    }, 2800);
-
-    return () => clearInterval(timer);
-  }, []);
 
   useEffect(() => {
     const hero = heroRef.current;
@@ -37,12 +11,10 @@ export default function Hero() {
     if (!hero || !canvas) return;
 
     const reduce = isReducedMotion();
-    const fine = isFinePointer();
 
-    // 1. CURSOR-REACTIVE DOT FIELD
+    // 1. AMBIENT ARCHITECTURAL DOT MATRIX (NO CURSOR REACTIVITY)
     let ctx = canvas.getContext('2d');
     let W = 0, H = 0, gap = 26, cols = 0, rows = 0;
-    let mx = -9999, my = -9999, tx = -9999, ty = -9999;
     let t0 = performance.now();
     let visible = true;
     let raf = 0;
@@ -64,8 +36,6 @@ export default function Hero() {
         return;
       }
       raf = requestAnimationFrame(draw);
-      mx += (tx - mx) * 0.14;
-      my += (ty - my) * 0.14;
       const t = (now - t0) / 1000;
       ctx.clearRect(0, 0, W, H);
 
@@ -73,45 +43,15 @@ export default function Hero() {
         for (let k = 0; k < cols; k++) {
           const x = k * gap;
           const y = r * gap;
-          const ddx = x - mx;
-          const ddy = y - my;
-          const d = Math.sqrt(ddx * ddx + ddy * ddy);
-          let p = Math.max(0, 1 - d / 190);
-          p = p * p;
-
-          if (p > 0.02) {
-            ctx.fillStyle = `rgba(101,191,255,${(0.25 + 0.7 * p).toFixed(3)})`;
-            const s = 1.4 + 2.8 * p;
-            ctx.beginPath();
-            ctx.arc(x - ddx * 0.06 * p, y - ddy * 0.06 * p, s, 0, 6.2832);
-            ctx.fill();
-          } else {
-            const wave = reduce ? 0.5 : 0.5 + 0.5 * Math.sin((x * 0.55 + y) / 95 - t * 1.1);
-            ctx.fillStyle = `rgba(7,27,51,${(0.06 + 0.08 * wave).toFixed(3)})`;
-            ctx.fillRect(x - 1, y - 1, 2, 2);
-          }
+          const wave = reduce ? 0.5 : 0.5 + 0.5 * Math.sin((x * 0.55 + y) / 95 - t * 1.1);
+          ctx.fillStyle = `rgba(220,230,244,${(0.08 + 0.12 * wave).toFixed(3)})`;
+          ctx.fillRect(x - 1, y - 1, 2, 2);
         }
       }
     };
 
     resize();
     window.addEventListener('resize', resize, { passive: true });
-
-    const handleMouseMove = (e) => {
-      const b = canvas.getBoundingClientRect();
-      tx = e.clientX - b.left;
-      ty = e.clientY - b.top;
-    };
-
-    const handleMouseLeave = () => {
-      tx = -9999;
-      ty = -9999;
-    };
-
-    if (fine) {
-      hero.addEventListener('mousemove', handleMouseMove);
-      hero.addEventListener('mouseleave', handleMouseLeave);
-    }
 
     if (reduce) {
       draw(t0);
@@ -121,154 +61,150 @@ export default function Hero() {
     }
 
     // GSAP SCOPED CONTEXT
-    let handleBoardMove, handleBoardLeave;
     const ctxGSAP = gsap.context(() => {
-      // 3. 3D PERSPECTIVE TILT ON BOARD
-      const board = boardRef.current;
-      if (board && fine && !reduce) {
-        gsap.set(board, { transformPerspective: 1400 });
-        const brx = gsap.quickTo(board, 'rotationX', { duration: 0.9, ease: 'power3' });
-        const bry = gsap.quickTo(board, 'rotationY', { duration: 0.9, ease: 'power3' });
-        const glowX = gsap.quickTo('.hero-glow', 'x', { duration: 1.4, ease: 'power3' });
-        const glowY = gsap.quickTo('.hero-glow', 'y', { duration: 1.4, ease: 'power3' });
-
-        handleBoardMove = (e) => {
-          const r = hero.getBoundingClientRect();
-          const px = (e.clientX - r.left) / r.width - 0.5;
-          const py = (e.clientY - r.top) / r.height - 0.5;
-          bry(px * 7);
-          brx(-py * 5);
-          glowX(px * 60);
-          glowY(py * 40);
-
-          const br = board.getBoundingClientRect();
-          board.style.setProperty('--mx', `${(e.clientX - br.left).toFixed(1)}px`);
-          board.style.setProperty('--my', `${(e.clientY - br.top).toFixed(1)}px`);
-          board.style.setProperty('--glow-opacity', '1');
-        };
-
-        handleBoardLeave = () => {
-          brx(0);
-          bry(0);
-          glowX(0);
-          glowY(0);
-          board.style.setProperty('--glow-opacity', '0');
-        };
-
-        hero.addEventListener('mousemove', handleBoardMove);
-        hero.addEventListener('mouseleave', handleBoardLeave);
-      }
-
-      // 4. HERO ENTRANCE TIMELINE
+      // HERO ENTRANCE TIMELINE
       if (!reduce) {
         const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
         tl.fromTo('.hero-eyebrow-container', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 })
           .fromTo('.hero-h1', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 }, '-=0.35')
           .fromTo('.hero-lead-text', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 }, '-=0.45')
           .fromTo('.hero-actions > *', { y: 14, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.08, duration: 0.7 }, '-=0.5')
-          .fromTo('.hero-stats > li', { y: 12, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.07, duration: 0.7 }, '-=0.4')
-          .to('.hl', { backgroundSize: '100% .14em', duration: 0.8, ease: 'power3.inOut' }, '-=0.5')
-          .fromTo('.bcard-main', { opacity: 0, y: 44, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 1.1, ease: 'power4.out' }, 0.45);
-
-        gsap.to('.bcard-main', { y: -6, duration: 3.4, yoyo: true, repeat: -1, ease: 'sine.inOut', delay: 2.6 });
+          .fromTo('.hero-metrics > li', { y: 12, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.07, duration: 0.7 }, '-=0.4')
+          .fromTo('.hl-bar', { scaleX: 0 }, { scaleX: 1, duration: 0.75, ease: 'power3.inOut' }, '-=0.5');
       } else {
-        gsap.set('.hl', { backgroundSize: '100% .14em' });
+        gsap.set('.hl-bar', { scaleX: 1 });
       }
     }, heroRef);
 
     return () => {
       window.removeEventListener('resize', resize);
-      if (fine) {
-        hero.removeEventListener('mousemove', handleMouseMove);
-        hero.removeEventListener('mouseleave', handleMouseLeave);
-      }
-      if (handleBoardMove) {
-        hero.removeEventListener('mousemove', handleBoardMove);
-        hero.removeEventListener('mouseleave', handleBoardLeave);
-      }
       cancelAnimationFrame(raf);
       ctxGSAP.revert();
     };
   }, []);
 
-
-
   return (
-    <section className="hero" id="top" ref={heroRef}>
-      {/* Interactive Cursor-Reactive Dot Field */}
-      <canvas ref={canvasRef} className="hero-dots" aria-hidden="true" />
-      <div className="hero-glow" aria-hidden="true" />
+    <section
+      className="hero zivaro-grad-hero-bold w-full relative overflow-hidden justify-start pt-12 sm:pt-16 lg:pt-20 pb-16 lg:pb-24"
+      id="top"
+      ref={heroRef}
+    >
+      {/* Visible Kantar-Style Diagonal Light Beams (-26deg) */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 overflow-hidden pointer-events-none z-0"
+      >
+        {/* Left/Center Translucent White Glass Beam with 1px crisp white left edge */}
+        <div
+          className="zivaro-hero-beam-primary absolute -top-[18%] left-[36%] h-[145%] w-[28%] -skew-x-[26deg]"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.03) 65%, transparent 100%)',
+            borderLeft: '1px solid rgba(255,255,255,0.16)',
+          }}
+        />
+        {/* Right Warm Champagne-Gold Diagonal Streak */}
+        <div
+          className="zivaro-hero-beam-secondary absolute -top-[18%] right-[8%] h-[145%] w-[18%] -skew-x-[26deg]"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(223,190,111,0.28) 0%, rgba(200,162,77,0.08) 60%, transparent 100%)',
+          }}
+        />
+      </div>
 
-      <div className="wrap hero-grid">
-        {/* Left: Typography & Strategic Action Cluster */}
-        <div className="hero-copy">
-          <div className="hero-eyebrow-container">
-            <span className="eyebrow">
-              Research for{' '}
-              <span
-                style={{
-                  display: 'inline-block',
-                  fontWeight: 700,
-                  color: 'var(--navy)',
-                  marginLeft: '4px',
-                  transition: 'opacity 0.35s ease, transform 0.35s ease',
-                  opacity: cycleFading ? 0 : 1,
-                  transform: cycleFading ? 'translateY(-4px)' : 'translateY(0)',
-                }}
-              >
-                {CYCLING_SECTORS[cycleIndex]}
-              </span>
+      {/* Interactive Cursor-Reactive Dot Field & Ambient Gold Glow */}
+      <canvas ref={canvasRef} className="hero-dots z-[1]" aria-hidden="true" />
+      <div className="hero-glow z-[1]" aria-hidden="true" />
+
+      {/* Centered Single-Column Typography Layout */}
+      <div className="wrap relative z-10">
+        <div className="max-w-5xl mx-auto text-center flex flex-col items-center justify-start">
+          <div className="hero-eyebrow-container flex justify-center">
+            <span className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-white/10 backdrop-blur-md border border-[#C8A24D]/60 text-[#C8A24D] font-head font-semibold text-xs sm:text-sm tracking-[0.16em] uppercase">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#C8A24D] shrink-0" />
+              <span>HEALTHCARE &amp; B2B MARKET INTELLIGENCE · GCC · MIDDLE EAST · APAC</span>
             </span>
           </div>
 
-          <h1 className="t-hero hero-h1">
-            Understand the <span className="hl">Market</span>. Anticipate What's Next.
+          <h1 className="hero-h1 font-head text-5xl sm:text-6xl lg:text-[4.5rem] xl:text-[5rem] font-bold leading-[1.08] tracking-tight !text-white mt-6 !mb-0">
+            Transforming Data into{' '}
+            <span className="relative inline-block">
+              <span>Strategic Advantage</span>
+              <span
+                aria-hidden="true"
+                className="hl-bar block w-full h-[5px] rounded-full mt-1.5 origin-left"
+                style={{
+                  background: 'linear-gradient(90deg, #C8A24D, #DFBE6F)',
+                }}
+              />
+            </span>
           </h1>
 
-          <p className="lead hero-lead-text">
-            We provide customized, full-spectrum market research services. We transform complex market dynamics into actionable intelligence, helping organizations decode behavior, evaluate opportunities, and make confident strategic decisions.
+          <p className="hero-lead-text text-lg sm:text-xl lg:text-[1.3rem] max-w-3xl mx-auto leading-relaxed mt-6 text-[#E2EBF6]">
+            Evidence-based market intelligence, strategic research, and advanced analytics for Healthcare and B2B leaders across the GCC, Middle East, and APAC — anchored in India and Dubai.
           </p>
 
-          <div className="hero-actions">
-            <a className="btn btn-primary" href="#services" data-magnetic>
-              Explore Our Expertise{' '}
+          <div className="hero-actions flex flex-wrap items-center justify-center gap-4 mt-9">
+            <a
+              className="btn !px-8 !py-4 !text-base !font-semibold !rounded-xl bg-gradient-to-r from-[#C8A24D] to-[#DFBE6F] !text-[#08162B] hover:brightness-110 transition-[filter,box-shadow] duration-200 shadow-[0_14px_32px_-10px_rgba(200,162,77,0.55)]"
+              href="#services"
+              data-magnetic
+            >
+              <span>Explore Expertise</span>
               <span className="arr">
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M2 8h11M9 3.5 13.5 8 9 12.5" />
                 </svg>
               </span>
             </a>
-            <a className="btn btn-secondary" href="#contact" data-magnetic>
-              Let's Discuss Research
+            <a
+              className="btn !px-8 !py-4 !text-base !font-semibold !rounded-xl !bg-transparent border border-white/40 !text-white hover:!border-[#C8A24D] hover:!bg-white/10 transition-colors duration-200"
+              href="#contact"
+              data-magnetic
+            >
+              Discuss Your Research
             </a>
           </div>
 
-          {/* Verified Metrics Counter Strip */}
-          <ul className="hero-stats">
-            <li>
-              <b>52+</b>
-              <span>Happy Clients</span>
+          {/* Centered Verified Metrics Row */}
+          <ul className="hero-metrics w-full max-w-3xl mt-12 pt-7 border-t border-white/15 flex flex-wrap items-center justify-center gap-10 sm:gap-14 md:gap-0 md:divide-x md:divide-white/15">
+            <li className="md:px-10 first:md:pl-0 last:md:pr-0 text-center">
+              <b className="block font-head font-bold text-3xl sm:text-4xl text-white tracking-tight leading-none">
+                19
+              </b>
+              <span className="block text-sm font-semibold text-white mt-2">
+                Target Markets
+              </span>
+              <span className="block text-xs text-[#CBD7E8] mt-1">
+                8 GCC &amp; ME · 11 APAC
+              </span>
             </li>
-            <li>
-              <b>78+</b>
-              <span>Projects Completed</span>
+            <li className="md:px-10 first:md:pl-0 last:md:pr-0 text-center">
+              <b className="block font-head font-bold text-3xl sm:text-4xl text-white tracking-tight leading-none">
+                2
+              </b>
+              <span className="block text-sm font-semibold text-white mt-2">
+                Strategic Hubs
+              </span>
+              <span className="block text-xs text-[#CBD7E8] mt-1">
+                India HQ &amp; Dubai, UAE
+              </span>
             </li>
-            <li>
-              <b>94%</b>
-              <span>Research Excellence / Retention</span>
+            <li className="md:px-10 first:md:pl-0 last:md:pr-0 text-center">
+              <b className="block font-head font-bold text-3xl sm:text-4xl text-white tracking-tight leading-none">
+                20
+              </b>
+              <span className="block text-sm font-semibold text-white mt-2">
+                Specialized Sectors
+              </span>
+              <span className="block text-xs text-[#CBD7E8] mt-1">
+                10 Healthcare · 10 B2B
+              </span>
             </li>
           </ul>
         </div>
-
-        {/* Right: Live Interactive Intelligence Board */}
-        <div ref={boardRef} className="board">
-          <BrandHealthCard />
-        </div>
       </div>
-
-      <a className="scroll-cue" href="#services" aria-label="Scroll to services">
-        <i />
-      </a>
     </section>
   );
 }

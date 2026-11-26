@@ -6,35 +6,63 @@ export default function Methodology() {
 
   const stages = [
     {
-      num: 'Stage 01',
-      title: 'Discover',
-      description: 'Needs identification, scoping, and strategic framework development.',
-      image: './assests/about-consulting-meeting.jpg',
-      tags: ['Stakeholder alignment', 'Hypothesis formulation', 'Methodology design'],
+      num: 'Stage 01 · Strategic Scoping',
+      title: 'Research Designed Around Business Impact',
+      description: 'Aligning on strategic decisions upfront to craft customized methodologies for Healthcare and B2B realities.',
+      image: '/assets/img/about-consulting-meeting.webp',
+      imgW: 736,
+      imgH: 736,
+      tags: ['Objective alignment', 'Customized methodology', 'Healthcare & B2B rigor'],
       isDark: false,
     },
     {
-      num: 'Stage 02',
-      title: 'Investigate',
-      description: 'Multi-methodology qualitative and quantitative data collection.',
-      image: './assests/FMCG-Retail.jpg',
-      tags: ['Primary executive interviews', 'Representative surveying', 'Secondary intelligence'],
+      num: 'Stage 02 · Statistical Confidence',
+      title: 'Quantitative Research',
+      description: 'Representative surveys and multi-country tracking programs engineered for statistical confidence at scale.',
+      image: '/assets/img/hero-abstract-network.webp',
+      imgW: 626,
+      imgH: 469,
+      tags: [
+        'CATI',
+        'CAWI',
+        'CAPI',
+        'Mobile Research',
+        'Longitudinal Tracking',
+        'Multi-Country Programs',
+      ],
       isDark: false,
     },
     {
-      num: 'Stage 03',
-      title: 'Interpret',
-      description: 'Deep analytical synthesis, pattern discovery, and predictive modeling.',
-      image: './assests/hero-editorial-architecture.jpg',
-      tags: ['Statistical correlation', 'Market simulations', 'Structural trend validation'],
+      num: 'Stage 03 · Deeper Context',
+      title: 'Qualitative Research',
+      description: 'Uncovering the motivations, clinical perceptions, and decision dynamics behind complex stakeholder behaviors.',
+      image: '/assets/img/consumer-satisfaction.webp',
+      imgW: 800,
+      imgH: 1200,
+      tags: [
+        'In-Depth Interviews (IDIs)',
+        'Focus Group Discussions',
+        'KOL Interviews',
+        'Ethnographic Research',
+        'Online Communities',
+      ],
       isDark: false,
     },
     {
-      num: 'Stage 04',
-      title: 'Recommend',
-      description: 'Actionable strategic roadmaps and executive business guidance.',
-      image: './assests/Technology-Telecommunications.jpeg',
-      tags: ['C-Suite readout', 'Prioritized roadmap', 'Governance metrics'],
+      num: 'Stage 04 · Intelligence Into Action',
+      title: 'Analytics & Strategic Consulting',
+      description: 'Translating primary research into predictive forecasting, segmentation, and intuitive executive dashboards.',
+      image: '/assets/img/technology-telecommunications.webp',
+      imgW: 735,
+      imgH: 490,
+      tags: [
+        'Market Sizing & Forecasting',
+        'Segmentation',
+        'Conjoint Analysis',
+        'Driver Analysis',
+        'Predictive Analytics',
+        'Executive Dashboards',
+      ],
       isDark: true,
     },
   ];
@@ -132,23 +160,59 @@ export default function Methodology() {
   }, []);
 
   return (
-    <section className="section section-soft process" id="process" ref={containerRef}>
-      <div className="wrap">
+    <section
+      className="section process zivaro-grad-feature"
+      id="process"
+      ref={containerRef}
+      style={{ overflowX: 'clip' }}
+    >
+      {/* Navy Diagonal Beam & Bottom-Right Radial Gold Ambient Glow */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 overflow-hidden pointer-events-none z-0"
+      >
+        <div
+          className="zivaro-feature-beam absolute -top-[18%] left-[12%] h-[140%] w-[38%] -skew-x-[24deg] bg-gradient-to-b from-white/[0.08] via-white/[0.03] to-transparent"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(circle at 90% 90%, rgba(200,162,77,0.18), transparent 45%)',
+          }}
+        />
+      </div>
+
+      <div className="wrap relative z-10">
         
         {/* Section Header */}
         <div className="section-head">
           <div>
-            <span className="eyebrow">How We Work</span>
-            <h2 className="t1">The Research Journey</h2>
+            <span className="eyebrow !bg-white/10 border border-[#C8A24D]/35 !text-[#DFBE6F]">
+              Our Methodological Excellence
+            </span>
+            <h2 className="t1 !text-white">Methodologies Built for Decisions</h2>
+            <p className="mt-3 text-sm sm:text-base text-[#DCE3EC] max-w-xl leading-relaxed">
+              Multi-modal quantitative rigor, specialist qualitative depth, and predictive analytics engineered for senior decision-makers.
+            </p>
+          </div>
+          <div className="flex lg:justify-end">
+            <a
+              href="/process"
+              className="btn btn-sm !bg-white/10 !text-white border border-white/25 hover:!border-[#C8A24D] hover:!bg-[#C8A24D] hover:!text-[#0B1F3A] backdrop-blur-md transition-colors duration-300"
+            >
+              <span>Explore Full Methodology</span>
+              <span className="arr" aria-hidden="true">→</span>
+            </a>
           </div>
         </div>
 
         {/* Stacking Card Deck */}
         <div className="stack">
-          {stages.map((st, idx) => (
+          {stages.map((st) => (
             <article 
               key={st.num} 
-              className={`stage ${st.isDark ? 'stage-dark' : ''}`}
+              className={`stage ${st.isDark ? 'stage-dark' : ''} transition-[border-color,transform] duration-300`}
             >
               <div className="stage-text">
                 <span className="num">{st.num}</span>
@@ -164,8 +228,11 @@ export default function Methodology() {
               <div className="stage-img">
                 <img 
                   src={st.image} 
-                  alt={st.title} 
-                  loading="lazy" 
+                  alt={st.title}
+                  width={st.imgW}
+                  height={st.imgH}
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
             </article>

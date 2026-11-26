@@ -1,299 +1,182 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect } from 'react';
 import PageHeader from '../components/PageHeader';
 import { useRouter } from '../utils/router';
-import { gsap, ScrollTrigger, isReducedMotion } from '../utils/gsap';
-import { ArrowRight } from 'lucide-react';
-import { handleCardMouseEnter, handleCardMouseMove, handleCardMouseLeave } from '../utils/cardHover';
+import { ArrowRight, Stethoscope, Building2, CheckCircle2 } from 'lucide-react';
+
+const SECTOR_PRACTICES = [
+  {
+    id: 'healthcare',
+    num: 'Practice 01',
+    icon: Stethoscope,
+    title: 'Healthcare & Life Sciences',
+    summary:
+      'Specialized primary research across pharmaceuticals, providers, medical technology, payers, and public health authorities.',
+    image: '/assets/img/who-healthcare-lab.webp',
+    imageAlt: 'Healthcare & Life Sciences research specialists',
+    bgClass: 'zivaro-grad-mist',
+    items: [
+      'Global Pharmaceutical Companies',
+      'Regional Pharmaceutical Manufacturers',
+      'Biotechnology Organizations',
+      'Medical Device Manufacturers',
+      'Healthcare Technology Providers',
+      'Hospitals and Healthcare Networks',
+      'Health Insurance Providers',
+      'Government Health Authorities',
+      'Public Health Institutions',
+      'Healthcare Investors',
+    ],
+  },
+  {
+    id: 'b2b',
+    num: 'Practice 02',
+    icon: Building2,
+    title: 'B2B Markets & Enterprise Intelligence',
+    summary:
+      'Decision-oriented B2B intelligence across 10 core commercial, industrial, technology, and institutional sectors.',
+    image: '/assets/img/who-b2b-boardroom.webp',
+    imageAlt: 'B2B enterprise strategy briefing',
+    bgClass: 'bg-[#FFFFFF]',
+    items: [
+      'Technology & Software',
+      'Financial Services',
+      'Telecommunications',
+      'Manufacturing',
+      'Industrial Markets',
+      'Logistics & Supply Chain',
+      'Professional Services',
+      'Government & Public Sector',
+      'Education',
+      'Energy & Infrastructure',
+    ],
+  },
+];
 
 export default function ExpertisePage() {
   const { navigate } = useRouter();
-  const pageRef = useRef(null);
 
   useEffect(() => {
-    document.title = 'Industries We Serve — Zivaro Global Research';
-
-    if (isReducedMotion()) return;
-
-    const ctx = gsap.context(() => {
-      // Coordinated entrance for section head
-      gsap.fromTo(
-        '.section-head > *',
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, stagger: 0.08, duration: 0.7, ease: 'power3.out' }
-      );
-
-      // Progressive ScrollTrigger reveals for industry cards
-      const cards = gsap.utils.toArray('.industry-card-item');
-      cards.forEach((card) => {
-        gsap.fromTo(
-          card,
-          { opacity: 0, y: 32 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.75,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: card,
-              start: 'top 88%',
-              once: true,
-            },
-          }
-        );
-      });
-
-      // CTA Banner reveal
-      gsap.fromTo(
-        '.expertise-cta',
-        { opacity: 0, y: 28 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: '.expertise-cta',
-            start: 'top 86%',
-            once: true,
-          },
-        }
-      );
-    }, pageRef);
-
-    return () => ctx.revert();
+    document.title = 'Healthcare & B2B Sector Intelligence — Zivaro Global Research';
   }, []);
 
-  const industries = [
-    {
-      num: '01',
-      title: 'Banking & Finance',
-      desc: 'Navigating evolving regulatory compliance, digital banking adoption, fintech disruptions, wealth management preferences, and risk modeling.',
-      image: '/assets/img/Banking-Finance.jpeg',
-      fallbackImage: '/assests/Banking-Finance.jpeg',
-    },
-    {
-      num: '02',
-      title: 'FMCG & Retail',
-      desc: 'Decoding high-velocity shopper behavior, optimizing omnichannel shelves, brand perception, private-label competition, and packaging effectiveness.',
-      image: '/assets/img/FMCG-Retail.jpg',
-      fallbackImage: '/assests/FMCG-Retail.jpg',
-    },
-    {
-      num: '03',
-      title: 'Technology & Telecom',
-      desc: 'Empowering enterprise SaaS, cloud infrastructure, AI adoption, 5G monetization, and developer ecosystem loyalty benchmarking.',
-      image: '/assets/img/Technology-Telecommunications.jpeg',
-      fallbackImage: '/assests/Technology-Telecommunications.jpeg',
-    },
-    {
-      num: '04',
-      title: 'Healthcare & Pharmaceuticals',
-      desc: 'Rigorous, ethical studies across clinical specialists, Key Opinion Leaders (KOLs), patient journeys, and medical device usability.',
-      image: '/assets/img/clinical research laboratory.jpg',
-      fallbackImage: '/assests/clinical research laboratory.jpg',
-    },
-    {
-      num: '05',
-      title: 'Automobiles',
-      desc: 'Shaping future mobility: electric vehicle (EV) charging infrastructure sentiment, connected vehicle interfaces, and autonomous tech adoption.',
-      image: '/assets/img/Automobiles.jpeg',
-      fallbackImage: '/assests/Automobiles.jpeg',
-    },
-    {
-      num: '06',
-      title: 'Education & E-Learning',
-      desc: 'Analyzing hybrid student engagement, credentialing value, edtech platform retention, and corporate upskilling market dynamics.',
-      image: '/assets/img/Education-E-Learning.jpg',
-      fallbackImage: '/assests/Education-E-Learning.jpg',
-    },
-    {
-      num: '07',
-      title: 'Media & Entertainment',
-      desc: 'Measuring streaming audience retention, content consumption habits, ad receptivity, and evolving gaming monetization strategies.',
-      image: '/assets/img/Media-Entertainment.jpg',
-      fallbackImage: '/assests/Media-Entertainment.jpg',
-    },
-    {
-      num: '08',
-      title: 'Energy & Utilities',
-      desc: 'Informing the clean energy transition: renewable infrastructure attitudes, smart grid sentiment, and utility enterprise procurement trends.',
-      image: '/assets/img/Energy-Utilities.jpg',
-      fallbackImage: '/assests/Energy-Utilities.jpg',
-    },
-    {
-      num: '09',
-      title: 'Travel & Hospitality',
-      desc: 'Unpacking post-pandemic guest expectations, loyalty program velocity, corporate travel budgeting, and destination marketing.',
-      image: '/assets/img/Travel-Hospitality.jpeg',
-      fallbackImage: '/assests/Travel-Hospitality.jpeg',
-    },
-    {
-      num: '10',
-      title: 'Cosmetics & Luxury Goods',
-      desc: 'Understanding premium buyer psychology, clean beauty ingredient sentiment, prestige brand positioning, and cross-border luxury purchasing.',
-      image: '/assets/img/Cosmetics-Luxury-Goods.jpg',
-      fallbackImage: '/assests/Cosmetics-Luxury-Goods.jpg',
-    },
-    {
-      num: '11',
-      title: 'B2B Market Intelligence',
-      desc: 'High-stake organizational procurement dynamics, enterprise buying centers, distributor ecosystems, and competitive supply networks.',
-      image: '/assets/img/B2B-Market-Intelligence.jpg',
-      fallbackImage: '/assests/B2B-Market-Intelligence.jpg',
-    },
-  ];
-
   return (
-    <div ref={pageRef} className="page-expertise">
+    <div className="page-expertise">
       <PageHeader
-        eyebrow="Sectors &amp; Domains"
-        title="Industries We Serve"
-        lead="At Zivaro, we serve a broad spectrum of industries — each with distinct regulatory environments, consumer buying journeys, and innovation lifecycles."
-        breadcrumb="Expertise"
+        eyebrow="SECTORS WE SERVE"
+        title="Healthcare & B2B Sector Intelligence"
+        lead="Dedicated intelligence across clinical pathways, enterprise procurement cycles, and regulatory environments."
+        breadcrumb="Sectors"
       />
 
-      {/* Industries Grid Section */}
-      <section className="section" style={{ background: '#FFFFFF' }}>
-        <div className="wrap">
-          <div className="section-head">
-            <div>
-              <span className="eyebrow">Sector Intelligence</span>
-              <h2 className="t1">Deep Expertise Across Diverse Verticals</h2>
-            </div>
-            <p className="lead">
-              Our multidisciplinary teams combine domain fluency, regulatory compliance protocols, and primary executive access within each vertical.
-            </p>
-          </div>
-
-          <div 
-            style={{ 
-              display: 'grid', 
-              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', 
-              gap: '30px',
-              marginTop: '40px' 
-            }}
+      {SECTOR_PRACTICES.map((practice) => {
+        const IconComp = practice.icon;
+        return (
+          <section
+            key={practice.id}
+            id={practice.id}
+            className={`section ${practice.bgClass} scroll-mt-28`}
           >
-            {industries.map((ind) => (
-              <article 
-                key={ind.num}
-                className="industry-card-item card-glow"
-                onMouseEnter={handleCardMouseEnter}
-                onMouseMove={handleCardMouseMove}
-                onMouseLeave={handleCardMouseLeave}
-                style={{
-                  background: '#FFFFFF',
-                  borderRadius: '24px',
-                  border: '1px solid var(--line)',
-                  overflow: 'hidden',
-                  boxShadow: '0 12px 30px -12px rgba(7, 27, 51, 0.08)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  transition: 'box-shadow 0.35s ease, border-color 0.3s ease',
-                }}
-              >
-                <div 
-                  style={{ 
-                    position: 'relative', 
-                    height: '210px', 
-                    overflow: 'hidden',
-                    background: 'var(--soft)',
-                  }}
-                >
-                  <img 
-                    className="industry-card-img"
-                    src={ind.image} 
-                    alt={`${ind.title} Market Research`}
-                    style={{ 
-                      width: '100%', 
-                      height: '100%', 
-                      objectFit: 'cover', 
-                      display: 'block',
-                      transformOrigin: 'center center',
-                    }}
-                    onError={(e) => {
-                      if (ind.fallbackImage) {
-                        e.currentTarget.src = ind.fallbackImage;
-                      }
-                    }}
-                  />
-                </div>
-
-                <div 
-                  style={{ 
-                    padding: '28px 24px', 
-                    display: 'flex', 
-                    flexDirection: 'column', 
-                    justifyContent: 'space-between',
-                    flexGrow: 1,
-                  }}
-                >
-                  <div>
-                    <h3 style={{ fontSize: '1.35rem', color: 'var(--navy)', marginBottom: '12px' }}>
-                      {ind.title}
-                    </h3>
-                    <p style={{ color: 'var(--text)', fontSize: '0.96rem', lineHeight: '1.65', marginBottom: '20px' }}>
-                      {ind.desc}
-                    </p>
+            <div className="wrap">
+              <div className="rounded-3xl bg-[#FFFFFF] border border-[#DCE3EC] p-6 sm:p-10 shadow-[0_18px_45px_-20px_rgba(11,31,58,0.1)]">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                  {/* Visual Column */}
+                  <div className="lg:col-span-5">
+                    <div className="relative aspect-[16/9] sm:aspect-auto sm:h-[340px] rounded-2xl overflow-hidden border border-[#DCE3EC] group">
+                      <img
+                        src={practice.image}
+                        alt={practice.imageAlt}
+                        width="800"
+                        height="447"
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/75 via-[#0B1F3A]/15 to-transparent"
+                      />
+                      <div className="absolute bottom-5 left-5 right-5 flex items-center gap-2.5">
+                        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0B1F3A]/85 border border-[#C8A24D]/50 text-[#F3D78B] text-xs font-bold uppercase tracking-wider">
+                          <IconComp className="w-3.5 h-3.5" />
+                          <span>{practice.num}</span>
+                        </span>
+                      </div>
+                    </div>
                   </div>
 
-                  <div>
-                    <button
-                      type="button"
-                      className="btn btn-secondary btn-sm"
-                      onClick={() => navigate('/contact')}
-                      style={{ width: '100%', justifyContent: 'center' }}
-                    >
-                      <span>Explore Practice Capabilities</span>
-                      <span className="arr">
-                        <ArrowRight style={{ width: '14px', height: '14px' }} />
+                  {/* Copy & Sector List Column */}
+                  <div className="lg:col-span-7 space-y-5">
+                    <div>
+                      <span className="text-xs font-bold uppercase tracking-widest text-[#8F6F28] block mb-2">
+                        {practice.num} · 10 Core Verticals
                       </span>
-                    </button>
+                      <h2 className="text-2xl sm:text-3xl font-bold text-[#0B1F3A] tracking-tight mb-3">
+                        {practice.title}
+                      </h2>
+                      <p className="text-sm sm:text-base text-[#475569] leading-relaxed max-w-2xl">
+                        {practice.summary}
+                      </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+                      {practice.items.map((item) => (
+                        <div
+                          key={item}
+                          className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#F6F8FB] border border-[#DCE3EC] text-xs sm:text-sm font-medium text-[#0B1F3A]"
+                        >
+                          <CheckCircle2 className="w-4 h-4 text-[#C8A24D] shrink-0" />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="pt-3 border-t border-[#DCE3EC] flex flex-wrap items-center justify-between gap-4">
+                      <button
+                        type="button"
+                        onClick={() => navigate('/contact')}
+                        className="btn btn-primary btn-sm"
+                      >
+                        <span>Discuss Sector Research</span>
+                        <span className="arr">
+                          <ArrowRight className="w-4 h-4" />
+                        </span>
+                      </button>
+                      <a
+                        href="/services"
+                        className="text-xs font-semibold uppercase tracking-wider text-[#8F6F28] hover:text-[#0B1F3A] transition-colors"
+                      >
+                        View Capabilities →
+                      </a>
+                    </div>
                   </div>
                 </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+              </div>
+            </div>
+          </section>
+        );
+      })}
 
-      {/* CTA Banner Section */}
-      <section className="section section-soft">
+      {/* Pre-Footer CTA Band (Rich Executive Gold) */}
+      <section className="section zivaro-grad-gold border-t border-[#C8A24D]/45">
         <div className="wrap">
-          <div 
-            className="expertise-cta"
-            style={{ 
-              background: 'linear-gradient(135deg, var(--navy) 0%, var(--navy-700) 100%)', 
-              borderRadius: '24px', 
-              padding: 'clamp(36px, 5vw, 64px)', 
-              color: '#FFFFFF',
-              boxShadow: '0 24px 48px -16px rgba(7, 27, 51, 0.35)',
-              textAlign: 'center',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-            }}
-          >
-            <span 
-              className="eyebrow" 
-              style={{ background: 'rgba(255,255,255,0.1)', color: 'var(--cyan)', marginBottom: '16px' }}
-            >
+          <div className="expertise-cta text-center flex flex-col items-center max-w-3xl mx-auto">
+            <span className="inline-flex items-center gap-2 font-head font-bold text-[0.74rem] uppercase tracking-[0.08em] text-[#0B1F3A] bg-white/80 border border-[#C8A24D]/50 px-3.5 py-1.5 rounded-full mb-4">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#8F6F28]" />
               Industry Practice Groups
             </span>
-            <h2 style={{ fontSize: 'clamp(1.8rem, 3.2vw, 2.5rem)', color: '#FFFFFF', marginBottom: '14px', maxWidth: '24ch' }}>
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#0B1F3A] tracking-tight mb-4">
               Partner With Dedicated Domain Specialists
             </h2>
-            <p style={{ color: 'var(--on-dark)', fontSize: '1.05rem', lineHeight: '1.6', marginBottom: '32px', maxWidth: '54ch' }}>
-              Our sector-specific research teams bring firsthand operational understanding of your marketplace. Let's discuss your next study.
+            <p className="text-base sm:text-lg text-[#0B1F3A]/85 leading-relaxed mb-8 font-medium">
+              Our sector-specific research teams bring operational fluency across Healthcare and B2B markets.
             </p>
             <button
               type="button"
-              className="btn btn-cyan"
-              onClick={() => navigate('/enquire')}
+              className="inline-flex items-center gap-2.5 px-7 py-4 rounded-xl bg-[#0B1F3A] text-white hover:bg-[#163A6B] font-semibold text-sm sm:text-base transition-colors shadow-[0_14px_30px_-10px_rgba(11,31,58,0.4)]"
+              onClick={() => navigate('/contact')}
             >
-              <span>Initiate a Strategic Dialogue</span>
-              <span className="arr">
-                <ArrowRight style={{ width: '16px', height: '16px' }} />
-              </span>
+              <span>Start a Research Brief</span>
+              <ArrowRight className="w-4 h-4 text-[#C8A24D]" />
             </button>
           </div>
         </div>

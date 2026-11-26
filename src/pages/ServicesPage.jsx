@@ -1,275 +1,293 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect } from 'react';
+import PageHeader from '../components/PageHeader';
 import { useRouter } from '../utils/router';
-import { gsap, ScrollTrigger, isReducedMotion } from '../utils/gsap';
-import { 
-  Compass, 
-  BarChart3, 
-  Smile, 
-  Layers, 
-  ShieldAlert, 
-  DollarSign, 
-  PieChart, 
-  Users, 
-  CheckCircle2, 
-  ArrowRight 
+import {
+  Compass,
+  BarChart3,
+  Smile,
+  Layers,
+  ShieldAlert,
+  DollarSign,
+  PieChart,
+  Users,
+  CheckCircle2,
+  ArrowRight,
+  Cpu,
+  LineChart,
 } from 'lucide-react';
-import { handleCardMouseEnter, handleCardMouseMove, handleCardMouseLeave } from '../utils/cardHover';
+
+const HEALTHCARE_SERVICES = [
+  {
+    num: '01',
+    title: 'Pharmaceutical Market Intelligence',
+    desc: 'Decode therapy evolution, prescribing drivers, brand performance, and launch readiness across regional pharma markets.',
+    icon: Compass,
+    points: [
+      'Market dynamics & demand sizing',
+      'Physician prescribing behavior',
+      'Patient treatment pathways',
+      'Launch readiness & competition',
+    ],
+  },
+  {
+    num: '02',
+    title: 'Healthcare Professional Research',
+    desc: 'Engage physicians, specialists, pharmacists, and hospital leaders on clinical choices and adoption.',
+    icon: Users,
+    points: [
+      'GPs, specialists & surgeons',
+      'Nurses & clinical pharmacists',
+      'Hospital & health system leaders',
+    ],
+  },
+  {
+    num: '03',
+    title: 'Patient Insights & Experience Research',
+    desc: 'Map diagnostic journeys, adherence drivers, and unmet care needs to elevate health outcomes.',
+    icon: Smile,
+    points: [
+      'Disease awareness & diagnosis',
+      'Treatment adherence & outcomes',
+      'Healthcare accessibility barriers',
+    ],
+  },
+  {
+    num: '04',
+    title: 'Medical Device & Diagnostics Research',
+    desc: 'Evaluate clinical acceptance, hospital procurement, and usability to accelerate medtech commercial adoption.',
+    icon: Layers,
+    points: [
+      'Adoption & access barriers',
+      'Clinical & usability testing',
+      'Hospital procurement dynamics',
+    ],
+  },
+];
+
+const B2B_SERVICES = [
+  {
+    num: '05',
+    title: 'Market Opportunity Assessment',
+    desc: 'Quantify market size, growth potential, and regulatory barriers before committing expansion capital.',
+    icon: BarChart3,
+    points: [
+      'Market sizing & growth',
+      'Competitive intensity mapping',
+      'Entry & regulatory factors',
+    ],
+  },
+  {
+    num: '06',
+    title: 'Market Entry & Expansion Strategy',
+    desc: 'Design go-to-market pathways, partner ecosystems, and segment priorities across GCC and APAC.',
+    icon: DollarSign,
+    points: [
+      'Target segment prioritization',
+      'Route-to-market models',
+      'Local readiness & partnerships',
+    ],
+  },
+  {
+    num: '07',
+    title: 'Customer Experience & Satisfaction Research',
+    desc: 'Measure enterprise loyalty, service effort, and relationship strength to drive measurable retention.',
+    icon: PieChart,
+    points: [
+      'Account loyalty & advocacy',
+      'Service quality & effort',
+      'Executive driver dashboards',
+    ],
+  },
+  {
+    num: '08',
+    title: 'Competitive Intelligence',
+    desc: 'Track competitor strategies, product differentiation, and emerging disruptions across fast-moving markets.',
+    icon: ShieldAlert,
+    points: [
+      'Competitor strategy tracking',
+      'Strengths & positioning gaps',
+      'Emerging market disruptions',
+    ],
+  },
+];
+
+const METHODOLOGY_BLOCKS = [
+  {
+    tag: 'Quantitative Fieldwork',
+    title: 'Quantitative Research',
+    desc: 'Statistically representative surveys and tracking studies engineered across multi-country enterprise and clinical samples.',
+    icon: BarChart3,
+    points: [
+      'CATI & CAWI Multi-Country Surveys',
+      'CAPI & Mobile Field Research',
+      'Longitudinal Brand Tracking',
+      'Centralized Multi-Market Governance',
+    ],
+  },
+  {
+    tag: 'Qualitative Depth',
+    title: 'Qualitative Research',
+    desc: 'Uncover clinical motivations, stakeholder beliefs, and decision context behind complex market behaviors.',
+    icon: Cpu,
+    points: [
+      'In-Depth Interviews (IDIs)',
+      'Focus Group Discussions (FGDs)',
+      'Key Opinion Leader (KOL) Consultations',
+      'Ethnography & Online Communities',
+    ],
+  },
+];
+
+const ANALYTICS_PILLARS = [
+  {
+    title: 'Market Sizing & Forecasting',
+    desc: 'Evidence-backed demand projections, addressable revenue modeling, and growth scenario planning.',
+  },
+  {
+    title: 'Segmentation & Profiling',
+    desc: 'Actionable physician, patient, and enterprise buyer segments aligned with commercial positioning.',
+  },
+  {
+    title: 'Conjoint & Driver Analysis',
+    desc: 'Attribute trade-off modeling and satisfaction drivers guiding pricing, formulation, and CX.',
+  },
+  {
+    title: 'Predictive Analytics & BI Dashboards',
+    desc: 'Forward-looking market models and intuitive executive dashboards built for rapid action.',
+  },
+];
+
+function CapabilityCard({ item, onInquire }) {
+  const IconComp = item.icon;
+  return (
+    <article className="bg-[#FFFFFF] rounded-2xl border border-[#DCE3EC] hover:border-[#C8A24D] transition-colors duration-300 p-7 flex flex-col justify-between shadow-[0_12px_30px_-14px_rgba(11,31,58,0.08)]">
+      <div>
+        <div className="flex items-center justify-between mb-5">
+          <div className="w-12 h-12 rounded-xl bg-[#F9F5EB] border border-[#DCE3EC] flex items-center justify-center text-[#8F6F28]">
+            <IconComp className="w-6 h-6" />
+          </div>
+          <span className="font-head text-xs font-bold tracking-wider text-[#64748B]">
+            {item.num}
+          </span>
+        </div>
+
+        <h3 className="text-xl font-bold text-[#0B1F3A] mb-2.5 leading-snug">
+          {item.title}
+        </h3>
+
+        <p className="text-sm text-[#475569] leading-relaxed mb-5">
+          {item.desc}
+        </p>
+
+        <div className="border-t border-[#DCE3EC] pt-4 mb-6">
+          <ul className="space-y-2">
+            {item.points.map((pt) => (
+              <li key={pt} className="flex items-center gap-2.5 text-sm text-[#0B1F3A]">
+                <CheckCircle2 className="w-4 h-4 text-[#8F6F28] shrink-0" />
+                <span>{pt}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        className="btn btn-secondary btn-sm w-full justify-center"
+        onClick={onInquire}
+      >
+        <span>Inquire About This Capability</span>
+        <span className="arr">
+          <ArrowRight className="w-3.5 h-3.5" />
+        </span>
+      </button>
+    </article>
+  );
+}
 
 export default function ServicesPage() {
   const { navigate } = useRouter();
-  const pageRef = useRef(null);
 
   useEffect(() => {
-    document.title = 'Our Research Services — Zivaro Global Research';
-
-    if (isReducedMotion()) return;
-
-    const ctx = gsap.context(() => {
-      // Coordinated entrance for top section heading
-      gsap.fromTo(
-        '.section-head > *',
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, stagger: 0.08, duration: 0.7, ease: 'power3.out' }
-      );
-
-      // Progressive ScrollTrigger reveals for service cards
-      const cards = gsap.utils.toArray('.service-card-item');
-      cards.forEach((card) => {
-        gsap.fromTo(
-          card,
-          { opacity: 0, y: 32 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.75,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: card,
-              start: 'top 88%',
-              once: true,
-            },
-          }
-        );
-      });
-
-      // CTA Banner ScrollTrigger reveal
-      gsap.fromTo(
-        '.custom-scope-cta',
-        { opacity: 0, y: 28 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: '.custom-scope-cta',
-            start: 'top 86%',
-            once: true,
-          },
-        }
-      );
-    }, pageRef);
-
-    return () => ctx.revert();
+    document.title = 'Research Capabilities — Zivaro Global Research';
   }, []);
 
-  const services = [
-    {
-      num: '01',
-      title: 'Market Entry Studies',
-      desc: 'Assess new markets, understand local regulations, and identify growth opportunities before entering a new region.',
-      icon: Compass,
-      points: [
-        'Market sizing and growth forecasts',
-        'Regulatory and compliance mapping',
-        'Distribution channel viability',
-      ],
-    },
-    {
-      num: '02',
-      title: 'Brand Awareness & Perception Analysis',
-      desc: 'Discover how customers see your brand and how it compares with competitors.',
-      icon: BarChart3,
-      points: [
-        'Brand recall and recognition tracking',
-        'Customer sentiment and perception',
-        'Competitive share of voice',
-      ],
-    },
-    {
-      num: '03',
-      title: 'Consumer & Customer Satisfaction Surveys',
-      desc: 'Understand customer experiences, identify pain points, and find ways to improve satisfaction and retention.',
-      icon: Smile,
-      points: [
-        'CSAT and NPS measurement',
-        'Customer churn analysis',
-        'Journey and touchpoint improvement',
-      ],
-    },
-    {
-      num: '04',
-      title: 'Product Concept & Usage Testing',
-      desc: 'Test product ideas, prototypes, and packaging with real users before launch to improve product-market fit.',
-      icon: Layers,
-      points: [
-        'In-home and usability testing',
-        'Feature prioritization',
-        'Packaging and design evaluation',
-      ],
-    },
-    {
-      num: '05',
-      title: 'Competitive Intelligence Research',
-      desc: 'Track competitor strategies, market share, and positioning to spot risks and stay ahead.',
-      icon: ShieldAlert,
-      points: [
-        'Competitor benchmarking',
-        'Go-to-market strategy reviews',
-        'Threat and vulnerability assessment',
-      ],
-    },
-    {
-      num: '06',
-      title: 'Pricing & Positioning Analysis',
-      desc: 'Find the optimal price point for your products and services while protecting profitability and customer demand.',
-      icon: DollarSign,
-      points: [
-        'Price sensitivity measurement',
-        'Elasticity and margin modeling',
-        'Tiered pricing and bundle optimization',
-      ],
-    },
-    {
-      num: '07',
-      title: 'Data Analytics & Reporting',
-      desc: 'Turn complex research and operational data into clear dashboards and actionable executive reports.',
-      icon: PieChart,
-      points: [
-        'Statistical data synthesis',
-        'Custom dashboards and visualization',
-        'Predictive scenario models',
-      ],
-    },
-    {
-      num: '08',
-      title: 'Tracking & Panel Research',
-      desc: 'Monitor changes in consumer attitudes and market trends over time through verified respondent panels.',
-      icon: Users,
-      points: [
-        'Verified respondent panels',
-        'Ongoing sentiment and trend tracking',
-        'Custom community research studies',
-      ],
-    },
-  ];
-
   return (
-    <div ref={pageRef} className="page-services">
-      {/* Services Grid Section */}
-      <section className="section" style={{ background: '#FFFFFF', paddingTop: 'calc(var(--head) + 48px)' }}>
+    <div className="page-services">
+      <PageHeader
+        eyebrow="CAPABILITIES"
+        title="Research Capabilities"
+        lead="Customized quantitative, qualitative, and analytical programs built for Healthcare and B2B decisions."
+        breadcrumb="Capabilities"
+      />
+
+      {/* 1. Healthcare Research (#healthcare) on Mist */}
+      <section id="healthcare" className="section zivaro-grad-mist scroll-mt-28">
         <div className="wrap">
-          <div className="section-head">
-            <div>
-              <span className="eyebrow">Full-Spectrum Capabilities</span>
-              <h1 className="t1">Engineered for Strategic Clarity</h1>
-            </div>
-            <p className="lead">
-              Every research program is bespoke, rigorous, and guided by experienced senior directors committed to actionable business outcomes.
-            </p>
+          <div className="mb-8">
+            <span className="eyebrow !bg-white/85 border border-[#C8A24D]/35">Practice 01</span>
+            <h2 className="t1">Healthcare Research</h2>
           </div>
 
-          <div 
-            style={{ 
-              display: 'grid', 
-              gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', 
-              gap: '32px',
-              marginTop: '40px' 
-            }}
-          >
-            {services.map((item) => {
-              const IconComp = item.icon;
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+            {HEALTHCARE_SERVICES.map((item) => (
+              <CapabilityCard key={item.num} item={item} onInquire={() => navigate('/contact')} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 2. B2B Market Intelligence (#b2b) on Crisp White */}
+      <section id="b2b" className="section bg-[#FFFFFF] scroll-mt-28">
+        <div className="wrap">
+          <div className="mb-8">
+            <span className="eyebrow">Practice 02</span>
+            <h2 className="t1">B2B Market Intelligence</h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+            {B2B_SERVICES.map((item) => (
+              <CapabilityCard key={item.num} item={item} onInquire={() => navigate('/contact')} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Methodologies (#methodologies) on Mist */}
+      <section id="methodologies" className="section zivaro-grad-mist scroll-mt-28">
+        <div className="wrap">
+          <div className="mb-8">
+            <span className="eyebrow !bg-white/85 border border-[#C8A24D]/35">Fieldwork &amp; Collection</span>
+            <h2 className="t1">Methodologies (Quant &amp; Qual)</h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+            {METHODOLOGY_BLOCKS.map((blk) => {
+              const IconComp = blk.icon;
               return (
-                <article 
-                  key={item.num}
-                  className="service-card-item card-glow"
-                  onMouseEnter={handleCardMouseEnter}
-                  onMouseMove={handleCardMouseMove}
-                  onMouseLeave={handleCardMouseLeave}
-                  style={{
-                    background: '#FFFFFF',
-                    borderRadius: '24px',
-                    border: '1px solid var(--line)',
-                    padding: 'clamp(28px, 4vw, 36px)',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between',
-                    boxShadow: '0 12px 30px -12px rgba(7, 27, 51, 0.08)',
-                    transition: 'box-shadow 0.35s ease, border-color 0.3s ease',
-                  }}
+                <article
+                  key={blk.title}
+                  className="bg-[#FFFFFF] rounded-2xl border border-[#DCE3EC] hover:border-[#C8A24D] transition-colors duration-300 p-7 sm:p-8 shadow-[0_14px_34px_-16px_rgba(11,31,58,0.1)] flex flex-col justify-between"
                 >
                   <div>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '24px' }}>
-                      <div 
-                        className="service-icon-wrap"
-                        style={{ 
-                          width: '54px', 
-                          height: '54px', 
-                          borderRadius: '16px', 
-                          background: 'var(--tint)', 
-                          display: 'grid', 
-                          placeItems: 'center', 
-                          color: 'var(--cyan-700)',
-                          transformOrigin: 'center center',
-                        }}
-                      >
-                        <IconComp style={{ width: '26px', height: '26px' }} />
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="w-11 h-11 rounded-xl bg-[#0B1F3A] flex items-center justify-center text-[#C8A24D]">
+                        <IconComp className="w-5 h-5" />
                       </div>
-                      <span 
-                        style={{ 
-                          fontFamily: 'var(--font-head)', 
-                          fontSize: '0.86rem', 
-                          fontWeight: 700, 
-                          color: 'var(--muted)',
-                          letterSpacing: '0.05em' 
-                        }}
-                      >
-                        {item.num}
+                      <span className="text-xs font-bold uppercase tracking-widest text-[#8F6F28]">
+                        {blk.tag}
                       </span>
                     </div>
-
-                    <h3 style={{ fontSize: '1.4rem', color: 'var(--navy)', marginBottom: '14px', lineHeight: 1.25 }}>
-                      {item.title}
-                    </h3>
-
-                    <p style={{ color: 'var(--text)', fontSize: '0.98rem', lineHeight: '1.68', marginBottom: '24px' }}>
-                      {item.desc}
-                    </p>
-
-                    <div style={{ borderTop: '1px solid var(--line)', paddingTop: '20px', marginBottom: '28px' }}>
-                      <ul style={{ display: 'grid', gap: '10px' }}>
-                        {item.points.map((pt, i) => (
-                          <li key={i} style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.9rem', color: 'var(--text)' }}>
-                            <CheckCircle2 style={{ width: '16px', height: '16px', color: 'var(--cyan-700)', flexShrink: 0 }} />
-                            <span>{pt}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-
-                  <div>
-                    <button
-                      type="button"
-                      className="btn btn-secondary btn-sm"
-                      onClick={() => navigate('/contact')}
-                      style={{ width: '100%', justifyContent: 'center' }}
-                    >
-                      <span>Inquire About This Service</span>
-                      <span className="arr">
-                        <ArrowRight style={{ width: '14px', height: '14px' }} />
-                      </span>
-                    </button>
+                    <h3 className="text-2xl font-bold text-[#0B1F3A] mb-2.5">{blk.title}</h3>
+                    <p className="text-sm text-[#475569] leading-relaxed mb-6">{blk.desc}</p>
+                    <ul className="space-y-2.5 border-t border-[#DCE3EC] pt-5">
+                      {blk.points.map((pt) => (
+                        <li key={pt} className="flex items-center gap-2.5 text-sm font-medium text-[#0B1F3A]">
+                          <CheckCircle2 className="w-4 h-4 text-[#C8A24D] shrink-0" />
+                          <span>{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 </article>
               );
@@ -278,44 +296,58 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Custom Scope CTA Banner */}
-      <section className="section section-soft">
+      {/* 4. Analytics & Strategic Advisory (#analytics) on Crisp White */}
+      <section id="analytics" className="section bg-[#FFFFFF] scroll-mt-28">
         <div className="wrap">
-          <div 
-            className="custom-scope-cta"
-            style={{ 
-              background: 'linear-gradient(135deg, var(--navy) 0%, var(--navy-700) 100%)', 
-              borderRadius: '24px', 
-              padding: 'clamp(36px, 5vw, 64px)', 
-              color: '#FFFFFF',
-              boxShadow: '0 24px 48px -16px rgba(7, 27, 51, 0.35)',
-              textAlign: 'center',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-            }}
-          >
-            <span 
-              className="eyebrow" 
-              style={{ background: 'rgba(255,255,255,0.1)', color: 'var(--cyan)', marginBottom: '16px' }}
-            >
+          <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <span className="eyebrow">Decision Science</span>
+              <h2 className="t1">Analytics &amp; Advisory</h2>
+            </div>
+            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#8F6F28]">
+              <LineChart className="w-4 h-4 text-[#C8A24D]" />
+              <span>Predictive &amp; Executive BI</span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {ANALYTICS_PILLARS.map((pillar, idx) => (
+              <div
+                key={pillar.title}
+                className="rounded-2xl bg-gradient-to-br from-[#F8FAFD] to-[#F9F4E8] border border-[#DCE3EC] hover:border-[#C8A24D] transition-colors duration-300 p-6"
+              >
+                <span className="text-xs font-mono font-bold text-[#8F6F28] block mb-2.5">
+                  0{idx + 1}
+                </span>
+                <h3 className="text-lg font-bold text-[#0B1F3A] mb-2">{pillar.title}</h3>
+                <p className="text-sm text-[#475569] leading-relaxed">{pillar.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Pre-Footer Custom Scope CTA (.zivaro-grad-gold) */}
+      <section className="section zivaro-grad-gold border-t border-[#C8A24D]/45">
+        <div className="wrap">
+          <div className="text-center flex flex-col items-center max-w-3xl mx-auto">
+            <span className="inline-flex items-center gap-2 font-head font-bold text-[0.74rem] uppercase tracking-[0.08em] text-[#0B1F3A] bg-white/80 border border-[#C8A24D]/50 px-3.5 py-1.5 rounded-full mb-4">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#8F6F28]" />
               Bespoke Research Design
             </span>
-            <h2 style={{ fontSize: 'clamp(1.8rem, 3.2vw, 2.5rem)', color: '#FFFFFF', marginBottom: '14px', maxWidth: '24ch' }}>
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#0B1F3A] tracking-tight mb-4">
               Have a Custom Research Scope?
             </h2>
-            <p style={{ color: 'var(--on-dark)', fontSize: '1.05rem', lineHeight: '1.6', marginBottom: '32px', maxWidth: '54ch' }}>
-              Our research consultants will design a bespoke methodology tailored precisely to your timeline, market parameters, and budget.
+            <p className="text-base sm:text-lg text-[#0B1F3A]/85 leading-relaxed mb-8 font-medium">
+              Our senior directors will design a methodology tailored to your objectives, markets, and timeline.
             </p>
             <button
               type="button"
-              className="btn btn-cyan"
-              onClick={() => navigate('/enquire')}
+              className="inline-flex items-center gap-2.5 px-7 py-4 rounded-xl bg-[#0B1F3A] text-white hover:bg-[#163A6B] font-semibold text-sm sm:text-base transition-colors shadow-[0_14px_30px_-10px_rgba(11,31,58,0.4)]"
+              onClick={() => navigate('/contact')}
             >
-              <span>Submit Research Requirements</span>
-              <span className="arr">
-                <ArrowRight style={{ width: '16px', height: '16px' }} />
-              </span>
+              <span>Discuss Your Requirements</span>
+              <ArrowRight className="w-4 h-4 text-[#C8A24D]" />
             </button>
           </div>
         </div>

@@ -101,14 +101,14 @@ export default function ContactPage() {
   return (
     <div className="page-contact">
       <PageHeader
-        eyebrow="Get in Touch"
-        title="Contact Us"
-        lead="Whether you are exploring a new market, validating an upcoming product concept, or looking for continuous customer sentiment tracking, our research directors are ready to assist."
+        eyebrow="DIRECT ENGAGEMENT"
+        title="Start a Research Brief"
+        lead="Share your target audience, markets, and timeline. A senior director responds with feasibility within 24 hours."
         breadcrumb="Contact"
       />
 
-      {/* Main Contact Section */}
-      <section className="section" style={{ background: '#FFFFFF' }}>
+      {/* Main Contact Section on Mist (Zero Redundant Double Header) */}
+      <section className="section zivaro-grad-mist">
         <div className="wrap">
           <div 
             style={{ 
@@ -120,24 +120,17 @@ export default function ContactPage() {
           >
             {/* Left Column: Direct Channels & Information */}
             <div>
-              <span className="eyebrow">Let's Connect</span>
-              <h2 className="t1" style={{ fontSize: 'clamp(1.8rem, 3.2vw, 2.6rem)', marginBottom: '20px' }}>
-                Let's Talk About Your Next Strategic Move
-              </h2>
-              <p style={{ color: 'var(--text)', fontSize: '1.05rem', lineHeight: '1.7', marginBottom: '36px' }}>
-                Reach out to our global analytics practice. We respond promptly with feasibility guidance, methodology options, and timeline forecasts.
-              </p>
-
-              {/* Location Card */}
+              {/* Headquarters & Operational Hubs Card */}
               <div 
                 style={{ 
                   display: 'flex', 
                   gap: '16px', 
-                  marginBottom: '28px',
+                  marginBottom: '24px',
                   padding: '20px',
-                  background: 'var(--soft)',
+                  background: '#FFFFFF',
                   borderRadius: '16px',
                   border: '1px solid var(--line)',
+                  boxShadow: '0 10px 28px -14px rgba(11, 31, 58, 0.08)',
                 }}
               >
                 <div 
@@ -156,13 +149,12 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <div style={{ fontSize: '0.82rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--muted)', marginBottom: '4px' }}>
-                    Corporate Headquarters
+                    Operational Hubs &amp; Registered HQ
                   </div>
                   <div style={{ fontSize: '0.98rem', color: 'var(--navy)', fontWeight: 600, lineHeight: '1.5' }}>
-                    Zivaro Global Research Pvt Ltd<br />
-                    <span style={{ fontWeight: 400, color: 'var(--text)' }}>
-                      9/4 Rettaimalai Srinivasan Street, Erukkanchery,<br />
-                      Moolakadai, Chennai, Tamil Nadu - 600118
+                    India HQ (Chennai &amp; Bengaluru) · Dubai, UAE<br />
+                    <span style={{ fontWeight: 400, color: 'var(--text)', fontSize: '0.9rem' }}>
+                      Zivaro Global Research Pvt Ltd, Chennai, Tamil Nadu 600118, India
                     </span>
                   </div>
                 </div>
@@ -175,9 +167,10 @@ export default function ContactPage() {
                   gap: '16px', 
                   marginBottom: '28px',
                   padding: '20px',
-                  background: 'var(--soft)',
+                  background: '#FFFFFF',
                   borderRadius: '16px',
                   border: '1px solid var(--line)',
+                  boxShadow: '0 10px 28px -14px rgba(11, 31, 58, 0.08)',
                 }}
               >
                 <div 
@@ -222,9 +215,10 @@ export default function ContactPage() {
                   gap: '16px', 
                   marginBottom: '32px',
                   padding: '20px',
-                  background: 'var(--soft)',
+                  background: '#FFFFFF',
                   borderRadius: '16px',
                   border: '1px solid var(--line)',
+                  boxShadow: '0 10px 28px -14px rgba(11, 31, 58, 0.08)',
                 }}
               >
                 <div 
@@ -506,14 +500,15 @@ export default function ContactPage() {
                         }}
                       >
                         <option value="">Select a research service...</option>
-                        <option value="Market Entry Studies">Market Entry Studies</option>
-                        <option value="Brand Awareness & Perception">Brand Awareness &amp; Perception</option>
-                        <option value="Consumer & Customer Satisfaction">Consumer &amp; Customer Satisfaction</option>
-                        <option value="Product Concept & Usage Testing">Product Concept &amp; Usage Testing</option>
-                        <option value="Competitive Intelligence Research">Competitive Intelligence Research</option>
-                        <option value="Pricing & Positioning Analysis">Pricing &amp; Positioning Analysis</option>
-                        <option value="Data Analytics & Reporting">Data Analytics &amp; Reporting</option>
-                        <option value="Tracking & Panel Research">Tracking &amp; Panel Research</option>
+                        <option value="Pharmaceutical Market Intelligence">Pharmaceutical Market Intelligence</option>
+                        <option value="Healthcare Professional Research">Healthcare Professional Research</option>
+                        <option value="Patient Insights & Experience Research">Patient Insights &amp; Experience Research</option>
+                        <option value="Medical Device & Diagnostics Research">Medical Device &amp; Diagnostics Research</option>
+                        <option value="Market Opportunity Assessment">Market Opportunity Assessment</option>
+                        <option value="Market Entry & Expansion Strategy">Market Entry &amp; Expansion Strategy</option>
+                        <option value="Customer Experience & Satisfaction Research">Customer Experience &amp; Satisfaction Research</option>
+                        <option value="Competitive Intelligence">Competitive Intelligence</option>
+                        <option value="Analytics & Strategic Consulting">Analytics &amp; Strategic Consulting</option>
                         <option value="Other Bespoke Scope">Other Bespoke Scope</option>
                       </select>
                     </div>

@@ -14,10 +14,11 @@ export default function LeadershipPage() {
     {
       name: 'Anil V B',
       role: 'Co-Founder & Director · Bengaluru',
-      desc: 'Leads global client partnerships, strategic accounts, and fieldwork operations across B2B, consumer markets, and healthcare.',
+      desc: 'Leads global client partnerships, strategic accounts, and fieldwork operations across B2B enterprise markets and healthcare.',
       prev: 'Borderless Access · Market Xcel · Greenland Market Research',
-      image: './assets/img/founder-anil.jpg',
-      fallbackImage: './assests/founder-anil.jpg',
+      image: '/assets/img/founder-anil.webp',
+      imgW: 800,
+      imgH: 800,
       specialties: ['B2B Market Intelligence', 'Fieldwork Governance', 'Strategic Account Advisory'],
     },
     {
@@ -25,8 +26,9 @@ export default function LeadershipPage() {
       role: 'Co-Founder & Director · Dubai',
       desc: 'Healthcare and life sciences specialist. Spearheads multi-country intelligence programs across MENA, Europe, North America, and APAC.',
       prev: 'Krea · Market Xcel · Greenland Market Research · CSS Corp',
-      image: './assets/img/founder-manzoor.jpg',
-      fallbackImage: './assests/founder-manzoor.jpg',
+      image: '/assets/img/founder-manzoor.webp',
+      imgW: 400,
+      imgH: 400,
       specialties: ['Healthcare & Life Sciences', 'Cross-Border MENA / APAC Studies', 'KOL & Physician Panels'],
     },
   ];
@@ -40,12 +42,12 @@ export default function LeadershipPage() {
         breadcrumb="Leadership"
       />
 
-      {/* Leadership Showcase Section */}
-      <section className="section" style={{ background: '#FFFFFF' }}>
+      {/* Leadership Showcase Section on Mist */}
+      <section className="section zivaro-grad-mist">
         <div className="wrap">
           <div className="section-head">
             <div>
-              <span className="eyebrow">Direct Engagement</span>
+              <span className="eyebrow !bg-white/85 border border-[#C8A24D]/35">Direct Engagement</span>
               <h2 className="t1">Founder-Led, On Every Engagement</h2>
             </div>
             <p className="lead">
@@ -69,7 +71,7 @@ export default function LeadershipPage() {
                   borderRadius: '24px',
                   border: '1px solid var(--line)',
                   overflow: 'hidden',
-                  boxShadow: '0 16px 36px -12px rgba(7, 27, 51, 0.1)',
+                  boxShadow: '0 16px 36px -12px rgba(11, 31, 58, 0.1)',
                   display: 'flex',
                   flexDirection: 'column',
                 }}
@@ -78,12 +80,11 @@ export default function LeadershipPage() {
                   <img 
                     src={ldr.image} 
                     alt={`${ldr.name}, ${ldr.role}`}
+                    width={ldr.imgW}
+                    height={ldr.imgH}
+                    loading="lazy"
+                    decoding="async"
                     style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-                    onError={(e) => {
-                      if (ldr.fallbackImage) {
-                        e.currentTarget.src = ldr.fallbackImage;
-                      }
-                    }}
                   />
                 </div>
 
@@ -143,8 +144,8 @@ export default function LeadershipPage() {
         </div>
       </section>
 
-      {/* Directorship Guarantee & Strategic Hubs */}
-      <section className="section section-soft">
+      {/* Directorship Guarantee & Strategic Hubs (Crisp White) */}
+      <section className="section bg-[#FFFFFF]">
         <div className="wrap">
           <div 
             style={{ 
@@ -211,7 +212,7 @@ export default function LeadershipPage() {
               </div>
               <h4 style={{ fontSize: '1.25rem', color: 'var(--navy)', marginBottom: '8px' }}>Bengaluru, India</h4>
               <p style={{ color: 'var(--text)', fontSize: '0.94rem', lineHeight: '1.6' }}>
-                Tech ecosystem intelligence, rapid consumer surveying, panel validation frameworks, and pan-India fieldwork direction.
+                Enterprise intelligence, multi-modal surveying, panel validation frameworks, and pan-India fieldwork direction.
               </p>
             </div>
 
@@ -220,7 +221,7 @@ export default function LeadershipPage() {
                 <Award style={{ width: '20px', height: '20px' }} />
                 <span style={{ fontSize: '0.82rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em' }}>International Client Hub</span>
               </div>
-              <h4 style={{ fontSize: '1.25rem', color: 'var(--navy)', marginBottom: '8px' }}>Dubai &amp; Abu Dhabi, UAE</h4>
+              <h4 style={{ fontSize: '1.25rem', color: 'var(--navy)', marginBottom: '8px' }}>Dubai, UAE</h4>
               <p style={{ color: 'var(--text)', fontSize: '0.94rem', lineHeight: '1.6' }}>
                 Middle East &amp; North Africa cross-border client accounts, healthcare KOL panels, sovereign fund briefings, and executive liaisons.
               </p>

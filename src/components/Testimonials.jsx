@@ -12,7 +12,7 @@ const TESTIMONIALS = [
   },
   {
     quote:
-      "We've worked with multiple research partners, but Zivaro stands out for their quality and responsiveness. Their consumer study reshaped our product positioning and helped achieve a 20% increase in market penetration.",
+      "We've worked with multiple research partners, but Zivaro stands out for their quality and responsiveness. Their market study reshaped our commercial positioning and expanded regional reach.",
     name: "Priya Nair",
     title: "Brand Manager, FreshEdge Foods",
     initials: "PN",
@@ -28,6 +28,34 @@ const TESTIMONIALS = [
 
 export default function Testimonials() {
   const sectionRef = useRef(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    let inView = true;
+    const syncPlayback = () => {
+      section.classList.toggle('testimonials-paused', !inView || document.hidden);
+    };
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        inView = Boolean(entry?.isIntersecting);
+        syncPlayback();
+      },
+      { threshold: 0.01 }
+    );
+    io.observe(section);
+
+    const onVisibility = () => syncPlayback();
+    document.addEventListener('visibilitychange', onVisibility);
+    syncPlayback();
+
+    return () => {
+      io.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, []);
 
   useEffect(() => {
     const reduce = isReducedMotion();
@@ -83,7 +111,7 @@ export default function Testimonials() {
       id="testimonials"
       ref={sectionRef}
       style={{
-        background: '#F7F9FC',
+        background: '#FFFFFF',
         position: 'relative',
         paddingTop: 'clamp(56px, 7vw, 96px)',
         paddingBottom: 'clamp(56px, 7vw, 96px)',
@@ -103,6 +131,9 @@ export default function Testimonials() {
         .infinite-marquee-scroll {
           animation: infinite-marquee var(--animation-duration, 52s) var(--animation-direction, reverse) linear infinite;
           will-change: transform;
+        }
+        .testimonials-paused .infinite-marquee-scroll {
+          animation-play-state: paused !important;
         }
         @media (prefers-reduced-motion: reduce) {
           .infinite-marquee-scroll {
@@ -136,7 +167,7 @@ export default function Testimonials() {
             className="t1 testimonial-reveal-item"
             style={{
               marginTop: '12px',
-              color: '#071B33',
+              color: '#0B1F3A',
               letterSpacing: '-0.025em',
             }}
           >
@@ -147,7 +178,7 @@ export default function Testimonials() {
             className="lead testimonial-reveal-item"
             style={{
               marginTop: '16px',
-              color: '#4F5B6B',
+              color: '#475569',
               fontSize: 'clamp(1rem, 1.2vw, 1.15rem)',
               lineHeight: 1.6,
             }}

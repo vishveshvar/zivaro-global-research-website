@@ -66,38 +66,36 @@ export default function Leadership() {
   }, []);
 
   return (
-    <section className="section" id="leadership" ref={sectionRef}>
+    <section className="section zivaro-grad-mist" id="leadership" ref={sectionRef}>
       <div className="wrap">
         <div className="section-head">
           <div>
-            <span className="eyebrow" data-reveal>Executive Leadership</span>
+            <span className="eyebrow !bg-white/85 border border-[#C8A24D]/35" data-reveal>Executive Leadership</span>
             <h2 className="t1">Founder-led, on every engagement.</h2>
           </div>
           <p className="lead">
-            Two co-founders, dual strategic hubs in Bengaluru and Dubai, and one operating standard: senior director involvement on every study from inception to executive readout.
+            Two co-founders, dual strategic hubs headquartered in India and Dubai, and one operating standard: senior director involvement on every study from inception to executive readout.
           </p>
         </div>
 
         <div className="people">
           {/* Anil V B */}
-          <article className="person">
+          <article className="person bg-white/95 rounded-3xl p-6 border border-[#DCE3EC] shadow-[0_18px_42px_-20px_rgba(11,31,58,0.12)]">
             <div className="img" data-wipe>
               <img
-                src="/assets/img/founder-anil.jpg"
+                src="/assets/img/founder-anil.webp"
                 alt="Anil V B, Co-Founder and Director"
                 width="800"
                 height="800"
                 loading="lazy"
-                onError={(e) => {
-                  e.currentTarget.src = '/assests/founder-anil.jpg';
-                }}
+                decoding="async"
               />
             </div>
             <div className="person-body">
               <h3>Anil V B</h3>
               <p className="role">Co-Founder &amp; Director · Bengaluru</p>
               <p>
-                Leads global client partnerships, strategic accounts, and fieldwork operations across B2B, consumer markets, and healthcare.
+                Leads global client partnerships, strategic accounts, and fieldwork operations across B2B enterprise markets and healthcare.
               </p>
               <p className="prev">
                 <b>Previously</b> Borderless Access · Market Xcel · Greenland Market Research
@@ -106,17 +104,15 @@ export default function Leadership() {
           </article>
 
           {/* Manzoor Rahman */}
-          <article className="person">
+          <article className="person bg-white/95 rounded-3xl p-6 border border-[#DCE3EC] shadow-[0_18px_42px_-20px_rgba(11,31,58,0.12)]">
             <div className="img" data-wipe>
               <img
-                src="/assets/img/founder-manzoor.jpg"
+                src="/assets/img/founder-manzoor.webp"
                 alt="Manzoor Rahman, Co-Founder and Director"
                 width="400"
                 height="400"
                 loading="lazy"
-                onError={(e) => {
-                  e.currentTarget.src = '/assests/founder-manzoor.jpg';
-                }}
+                decoding="async"
               />
             </div>
             <div className="person-body">
