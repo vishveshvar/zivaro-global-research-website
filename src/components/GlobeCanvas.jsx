@@ -443,7 +443,7 @@ export default function GlobeCanvas({ activeMarketObj, allMarkets, hubs, isVisib
     <>
       <canvas
         ref={webglCanvasRef}
-        aria-label="3D Globe displaying Zivaro Global Research hubs in India and Dubai connected to 19 GCC, Middle East, and APAC markets"
+        aria-label="3D Globe displaying Zivaro Global Research hubs in Dubai, UAE and India connected across 30+ GCC, Middle East, APAC, MEA, Europe, Noram, and Latam markets"
         className="w-full h-full pointer-events-none cursor-default block"
         style={{ width: '100%', height: '100%', maxWidth: '440px', maxHeight: '440px' }}
       />

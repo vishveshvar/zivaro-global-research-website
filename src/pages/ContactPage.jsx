@@ -152,7 +152,7 @@ export default function ContactPage() {
                     Operational Hubs &amp; Registered HQ
                   </div>
                   <div style={{ fontSize: '0.98rem', color: 'var(--navy)', fontWeight: 600, lineHeight: '1.5' }}>
-                    India HQ (Chennai &amp; Bengaluru) · Dubai, UAE<br />
+                    UAE &amp; India — Dubai, UAE · Chennai &amp; Bangalore, India<br />
                     <span style={{ fontWeight: 400, color: 'var(--text)', fontSize: '0.9rem' }}>
                       Zivaro Global Research Pvt Ltd, Chennai, Tamil Nadu 600118, India
                     </span>
@@ -189,7 +189,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <div style={{ fontSize: '0.82rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--muted)', marginBottom: '4px' }}>
-                    Email Channels
+                    Email Channel
                   </div>
                   <div style={{ display: 'grid', gap: '4px' }}>
                     <a 
@@ -197,12 +197,6 @@ export default function ContactPage() {
                       style={{ fontSize: '0.98rem', color: 'var(--cyan-700)', fontWeight: 600, textDecoration: 'underline' }}
                     >
                       sales@zivaroresearch.com
-                    </a>
-                    <a 
-                      href="mailto:official.zivaroresearch@yahoo.com" 
-                      style={{ fontSize: '0.92rem', color: 'var(--text)' }}
-                    >
-                      official.zivaroresearch@yahoo.com
                     </a>
                   </div>
                 </div>
@@ -236,16 +230,31 @@ export default function ContactPage() {
                   <Phone style={{ width: '22px', height: '22px' }} />
                 </div>
                 <div>
-                  <div style={{ fontSize: '0.82rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--muted)', marginBottom: '4px' }}>
+                  <div style={{ fontSize: '0.82rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--muted)', marginBottom: '6px' }}>
                     Direct Telephone Lines
                   </div>
-                  <div style={{ display: 'grid', gap: '4px' }}>
-                    <a href="tel:+919962341868" style={{ fontSize: '0.98rem', color: 'var(--navy)', fontWeight: 600 }}>
-                      +91 99623 41868
-                    </a>
-                    <a href="tel:+919663292292" style={{ fontSize: '0.98rem', color: 'var(--navy)', fontWeight: 600 }}>
-                      +91 96632 92292
-                    </a>
+                  <div style={{ display: 'grid', gap: '6px' }}>
+                    <div style={{ fontSize: '0.98rem', color: 'var(--navy)', fontWeight: 600 }}>
+                      <span style={{ color: 'var(--muted)', fontWeight: 700, fontSize: '0.82rem', textTransform: 'uppercase', letterSpacing: '0.04em', marginRight: '8px' }}>
+                        UAE:
+                      </span>
+                      <a href="tel:+971566630809" style={{ color: 'var(--navy)', fontWeight: 600 }}>
+                        +971566630809
+                      </a>
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', fontSize: '0.98rem', color: 'var(--navy)', fontWeight: 600 }}>
+                      <span style={{ color: 'var(--muted)', fontWeight: 700, fontSize: '0.82rem', textTransform: 'uppercase', letterSpacing: '0.04em', flexShrink: 0 }}>
+                        India:
+                      </span>
+                      <div style={{ display: 'grid', gap: '4px' }}>
+                        <a href="tel:+919962341868" style={{ fontSize: '0.98rem', color: 'var(--navy)', fontWeight: 600 }}>
+                          +91 99623 41868
+                        </a>
+                        <a href="tel:+919663292292" style={{ fontSize: '0.98rem', color: 'var(--navy)', fontWeight: 600 }}>
+                          +91 96632 92292
+                        </a>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>

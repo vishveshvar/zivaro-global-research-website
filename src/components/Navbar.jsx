@@ -34,7 +34,11 @@ const NAV_DROPDOWNS = {
     label: 'MARKETS',
     items: [
       { name: 'GCC & Middle East (8 Markets)', href: '/#geographic-reach?region=gcc' },
-      { name: 'Asia-Pacific / APAC (11 Markets)', href: '/#geographic-reach?region=apac' },
+      { name: 'APAC (11 Markets)', href: '/#geographic-reach?region=apac' },
+      { name: 'MEA (10 Markets)', href: '/#geographic-reach?region=mea' },
+      { name: 'Europe (7 Markets)', href: '/#geographic-reach?region=europe' },
+      { name: 'Noram (2 Markets)', href: '/#geographic-reach?region=noram' },
+      { name: 'Latam (4 Markets)', href: '/#geographic-reach?region=latam' },
     ],
   },
 };
@@ -142,7 +146,7 @@ export default function Navbar() {
           <div className="flex items-center text-white/90">
             <div className="flex items-center gap-2">
               <MapPin className="w-3.5 h-3.5 text-[#C8A24D] stroke-[1.75] flex-shrink-0" />
-              <span>India HQ &amp; Dubai, UAE | GCC, Middle East &amp; APAC</span>
+              <span>Dubai, UAE &amp; India HQ | GCC, Middle East, APAC, MEA, Europe, Noram &amp; Latam</span>
             </div>
           </div>
 
@@ -386,17 +390,8 @@ export default function Navbar() {
             </div>
           </div>
 
-          {/* Right Side: CTA Pill & Mobile Hamburger */}
+          {/* Right Side: Mobile Hamburger */}
           <div className="flex items-center gap-3">
-            <a
-              href="tel:+919962341868"
-              className="bg-[#0B1F3A] text-white rounded-lg px-4 xl:px-5 py-2.5 font-semibold text-sm whitespace-nowrap border border-transparent hover:border-[#C8A24D] transition-[border-color,box-shadow] duration-200 shadow-sm hover:shadow-[0_4px_16px_rgba(200,162,77,0.2)] flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-[#C8A24D]"
-            >
-              <Phone className="w-4 h-4 text-[#C8A24D] stroke-[2] flex-shrink-0" />
-              <span className="hidden sm:inline font-mono text-[13px] tracking-tight">+91 9962341868</span>
-              <span className="sm:hidden text-xs">Call</span>
-            </a>
-
             <button
               type="button"
               onClick={() => setMobileDrawerOpen(true)}
@@ -532,7 +527,7 @@ export default function Navbar() {
           <div className="mt-5 space-y-2.5 text-[12px] text-white/75">
             <div className="flex items-start gap-2">
               <MapPin className="w-3.5 h-3.5 text-[#C8A24D] flex-shrink-0 mt-0.5" />
-              <span className="leading-snug">India HQ &amp; Dubai, UAE | GCC, Middle East &amp; APAC</span>
+              <span className="leading-snug">Dubai, UAE &amp; India HQ | GCC, Middle East, APAC, MEA, Europe, Noram &amp; Latam</span>
             </div>
           </div>
 

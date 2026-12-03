@@ -133,10 +133,10 @@ export default function Contact() {
             Insight. Intelligence. Impact.
           </h2>
           <p className="text-sm sm:text-lg text-[#0B1F3A]/85 leading-relaxed max-w-2xl mx-auto mb-4 font-medium">
-            Transforming healthcare expertise, B2B intelligence, and regional analytics into lasting strategic advantage across the GCC, Middle East, and APAC.
+            Transforming healthcare expertise, B2B intelligence, and regional analytics into lasting strategic advantage across the GCC, Middle East, APAC, MEA, Europe, Noram, and Latam.
           </p>
           <p className="text-xs sm:text-sm font-bold tracking-wide text-[#0B1F3A] mb-7">
-            Empowering Healthcare &amp; Business Decisions Through Intelligence. | India · Dubai · GCC · Middle East · APAC
+            Empowering Healthcare &amp; Business Decisions Through Intelligence. | Dubai · India · GCC · Middle East · APAC · MEA · Europe · Noram · Latam
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <a
@@ -174,7 +174,7 @@ export default function Contact() {
               Let's find the clarity your business needs.
             </h2>
             <p style={{ color: '#DCE3EC', maxWidth: '44ch', fontSize: '1.05rem', lineHeight: '1.6' }}>
-              Partner with our healthcare and B2B intelligence directors across India, Dubai, the GCC, Middle East, and APAC.
+              Partner with our healthcare and B2B intelligence directors across Dubai (UAE), India, the GCC, Middle East, APAC, MEA, Europe, Noram, and Latam.
             </p>
 
             <div className="meta" style={{ marginTop: '28px', display: 'grid', gap: '16px' }}>
@@ -186,20 +186,31 @@ export default function Contact() {
               </div>
               <div>
                 <b>Direct Telephone</b>
-                <a href="tel:+919962341868" style={{ color: '#FFFFFF', borderBottom: '1px solid rgba(255,255,255,0.3)' }}>
-                  +91 9962341868
-                </a>
+                <div style={{ display: 'grid', gap: '6px', marginTop: '4px' }}>
+                  <div style={{ fontSize: '0.95rem', color: '#DCE3EC' }}>
+                    <span style={{ color: '#C8A24D', fontWeight: 600, marginRight: '8px' }}>UAE:</span>
+                    <a href="tel:+971566630809" style={{ color: '#FFFFFF', borderBottom: '1px solid rgba(255,255,255,0.3)' }}>
+                      +971566630809
+                    </a>
+                  </div>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '6px 12px', fontSize: '0.95rem', color: '#DCE3EC' }}>
+                    <span style={{ color: '#C8A24D', fontWeight: 600 }}>India:</span>
+                    <a href="tel:+919962341868" style={{ color: '#FFFFFF', borderBottom: '1px solid rgba(255,255,255,0.3)' }}>
+                      +91 9962341868
+                    </a>
+                    <a href="tel:+919663292292" style={{ color: '#FFFFFF', borderBottom: '1px solid rgba(255,255,255,0.3)' }}>
+                      +91 9663292292
+                    </a>
+                  </div>
+                </div>
               </div>
               <div>
-                <b>Registered Headquarters</b>
-                <span style={{ display: 'block', color: '#DCE3EC', fontSize: '0.92rem', marginTop: '3px' }}>
-                  Zivaro Global Research Pvt Ltd, Chennai, Tamil Nadu 600118, India
+                <b>Operational Hubs &amp; Registered HQ</b>
+                <span style={{ display: 'block', color: '#FFFFFF', fontSize: '0.94rem', fontWeight: 600, marginTop: '4px' }}>
+                  UAE (Primary Hub) &amp; India
                 </span>
-              </div>
-              <div>
-                <b>Operational Hubs</b>
-                <span style={{ display: 'block', color: '#DCE3EC', fontSize: '0.92rem', marginTop: '3px' }}>
-                  India HQ (Chennai &amp; Bengaluru) · Dubai, UAE
+                <span style={{ display: 'block', color: '#DCE3EC', fontSize: '0.92rem', marginTop: '2px' }}>
+                  Zivaro Global Research - Dubai, Chennai &amp; Bangalore
                 </span>
               </div>
               <div>

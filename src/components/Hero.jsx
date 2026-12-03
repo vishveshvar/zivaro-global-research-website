@@ -123,7 +123,7 @@ export default function Hero() {
           <div className="hero-eyebrow-container flex justify-center">
             <span className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-white/10 backdrop-blur-md border border-[#C8A24D]/60 text-[#C8A24D] font-head font-semibold text-xs sm:text-sm tracking-[0.16em] uppercase">
               <span className="w-1.5 h-1.5 rounded-full bg-[#C8A24D] shrink-0" />
-              <span>HEALTHCARE &amp; B2B MARKET INTELLIGENCE · GCC · MIDDLE EAST · APAC</span>
+              <span>HEALTHCARE &amp; B2B MARKET INTELLIGENCE · GCC · MIDDLE EAST · APAC · MEA · EUROPE · NORAM · LATAM</span>
             </span>
           </div>
 
@@ -142,7 +142,7 @@ export default function Hero() {
           </h1>
 
           <p className="hero-lead-text text-lg sm:text-xl lg:text-[1.3rem] max-w-3xl mx-auto leading-relaxed mt-6 text-[#E2EBF6]">
-            Evidence-based market intelligence, strategic research, and advanced analytics for Healthcare and B2B leaders across the GCC, Middle East, and APAC — anchored in India and Dubai.
+            Evidence-based market intelligence, strategic research, and advanced analytics for Healthcare and B2B leaders across the GCC, Middle East, APAC, MEA, Europe, Noram, and Latam — anchored in Dubai, UAE and India.
           </p>
 
           <div className="hero-actions flex flex-wrap items-center justify-center gap-4 mt-9">
@@ -171,13 +171,13 @@ export default function Hero() {
           <ul className="hero-metrics w-full max-w-3xl mt-12 pt-7 border-t border-white/15 flex flex-wrap items-center justify-center gap-10 sm:gap-14 md:gap-0 md:divide-x md:divide-white/15">
             <li className="md:px-10 first:md:pl-0 last:md:pr-0 text-center">
               <b className="block font-head font-bold text-3xl sm:text-4xl text-white tracking-tight leading-none">
-                19
+                30+
               </b>
               <span className="block text-sm font-semibold text-white mt-2">
                 Target Markets
               </span>
               <span className="block text-xs text-[#CBD7E8] mt-1">
-                8 GCC &amp; ME · 11 APAC
+                GCC · Middle East · APAC · MEA · Europe · Noram · Latam
               </span>
             </li>
             <li className="md:px-10 first:md:pl-0 last:md:pr-0 text-center">
@@ -188,18 +188,18 @@ export default function Hero() {
                 Strategic Hubs
               </span>
               <span className="block text-xs text-[#CBD7E8] mt-1">
-                India HQ &amp; Dubai, UAE
+                Dubai, UAE &amp; India HQ
               </span>
             </li>
             <li className="md:px-10 first:md:pl-0 last:md:pr-0 text-center">
               <b className="block font-head font-bold text-3xl sm:text-4xl text-white tracking-tight leading-none">
-                20
+                35
               </b>
               <span className="block text-sm font-semibold text-white mt-2">
                 Specialized Sectors
               </span>
               <span className="block text-xs text-[#CBD7E8] mt-1">
-                10 Healthcare · 10 B2B
+                15 Healthcare · 20 B2B
               </span>
             </li>
           </ul>

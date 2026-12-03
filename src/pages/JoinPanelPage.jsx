@@ -4,7 +4,6 @@ import {
   Stethoscope,
   Building2,
   HeartPulse,
-  Phone,
   Mail,
   ArrowRight,
   ChevronDown,
@@ -1623,14 +1622,6 @@ export default function JoinPanelPage() {
               >
                 <span>Contact Us</span>
                 <ArrowRight className="w-4 h-4 text-[#C8A24D]" />
-              </a>
-
-              <a
-                href="tel:+919962341868"
-                className="px-4 py-2.5 rounded-xl bg-white/85 border border-[#0B1F3A]/20 hover:border-[#0B1F3A] text-[#0B1F3A] font-mono text-xs sm:text-[13px] font-semibold transition-colors inline-flex items-center gap-2"
-              >
-                <Phone className="w-3.5 h-3.5 text-[#8F6F28]" />
-                <span>+91 9962341868</span>
               </a>
 
               <a

@@ -67,12 +67,12 @@ export default function Footer() {
               />
             </a>
             <p style={{ fontSize: '0.92rem', color: '#DCE3EC', lineHeight: '1.6', maxWidth: '36ch', marginBottom: '20px' }}>
-              Healthcare &amp; B2B market intelligence, strategic research, advanced analytics, and advisory solutions across the GCC, Middle East, and APAC.
+              Healthcare &amp; B2B market intelligence, strategic research, advanced analytics, and advisory solutions across the GCC, Middle East, APAC, MEA, Europe, Noram, and Latam.
             </p>
             <div style={{ fontSize: '0.85rem', color: '#DCE3EC', display: 'grid', gap: '10px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <MapPin style={{ width: '14px', height: '14px', color: '#C8A24D', flexShrink: 0 }} />
-                <span>India HQ (Chennai &amp; Bengaluru) · Dubai, UAE</span>
+                <span>Dubai, UAE (Primary) · Chennai &amp; Bangalore, India</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <Mail style={{ width: '14px', height: '14px', color: '#C8A24D', flexShrink: 0 }} />
@@ -80,11 +80,25 @@ export default function Footer() {
                   sales@zivaroresearch.com
                 </a>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Phone style={{ width: '14px', height: '14px', color: '#C8A24D', flexShrink: 0 }} />
-                <a href="tel:+919962341868" style={{ color: '#FFFFFF', fontWeight: '600' }}>
-                  +91 9962341868
-                </a>
+              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px' }}>
+                <Phone style={{ width: '14px', height: '14px', color: '#C8A24D', flexShrink: 0, marginTop: '3px' }} />
+                <div style={{ display: 'grid', gap: '3px' }}>
+                  <div>
+                    <span style={{ color: '#C8A24D', fontWeight: '600', marginRight: '6px' }}>UAE:</span>
+                    <a href="tel:+971566630809" style={{ color: '#FFFFFF', fontWeight: '600' }}>
+                      +971566630809
+                    </a>
+                  </div>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 10px' }}>
+                    <span style={{ color: '#C8A24D', fontWeight: '600' }}>India:</span>
+                    <a href="tel:+919962341868" style={{ color: '#FFFFFF', fontWeight: '600' }}>
+                      +91 9962341868
+                    </a>
+                    <a href="tel:+919663292292" style={{ color: '#FFFFFF', fontWeight: '600' }}>
+                      +91 9663292292
+                    </a>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -183,7 +197,7 @@ export default function Footer() {
             © {new Date().getFullYear()} Zivaro Global Research Pvt. Ltd. All rights reserved.
           </div>
           <div style={{ fontSize: '0.85rem', color: '#C8A24D', fontWeight: 500 }}>
-            Empowering Healthcare &amp; Business Decisions Through Intelligence. | India · Dubai · GCC · Middle East · APAC
+            Empowering Healthcare &amp; Business Decisions Through Intelligence. | Dubai · India · GCC · Middle East · APAC · MEA · Europe · Noram · Latam
           </div>
           <div>
             <a
