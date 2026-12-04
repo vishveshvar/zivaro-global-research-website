@@ -13,6 +13,8 @@ export default function AboutPage() {
     document.title = 'About Us — Zivaro Global Research';
 
     if (isReducedMotion()) return;
+    const page = pageRef.current;
+    if (!page) return;
 
     const ctx = gsap.context(() => {
       // Mission section reveal
@@ -52,40 +54,25 @@ export default function AboutPage() {
 
       // Value pillars staggered reveal
       const pillars = gsap.utils.toArray('.pillar-card');
-      gsap.fromTo(
-        pillars,
-        { opacity: 0, y: 28 },
-        {
-          opacity: 1,
-          y: 0,
-          stagger: 0.08,
-          duration: 0.7,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: '.pillars-grid',
-            start: 'top 85%',
-            once: true,
-          },
-        }
-      );
-
-      // Dynamic Performance Indicator progress bars
-      gsap.fromTo(
-        '.indicator-bar-fill',
-        { scaleX: 0 },
-        {
-          scaleX: 1,
-          duration: 1.1,
-          stagger: 0.1,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: '.indicators-box',
-            start: 'top 85%',
-            once: true,
-          },
-        }
-      );
-    }, pageRef);
+      if (pillars.length > 0) {
+        gsap.fromTo(
+          pillars,
+          { opacity: 0, y: 28 },
+          {
+            opacity: 1,
+            y: 0,
+            stagger: 0.08,
+            duration: 0.7,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: '.pillars-grid',
+              start: 'top 85%',
+              once: true,
+            },
+          }
+        );
+      }
+    }, page);
 
     return () => ctx.revert();
   }, []);
@@ -102,14 +89,7 @@ export default function AboutPage() {
       {/* Mission & Story Section (Mist Band following Full-Bleed Navy Header) */}
       <section className="section zivaro-grad-mist">
         <div className="wrap">
-          <div 
-            style={{ 
-              display: 'grid', 
-              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', 
-              gap: 'clamp(32px, 5vw, 64px)', 
-              alignItems: 'center' 
-            }}
-          >
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
             <div className="about-mission-copy">
               <span className="eyebrow !bg-white/85 border border-[#C8A24D]/35">Our Mission</span>
               <h2 className="t1" style={{ fontSize: 'clamp(1.8rem, 3.2vw, 2.6rem)', marginBottom: '24px' }}>
@@ -188,15 +168,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div 
-            className="pillars-grid"
-            style={{ 
-              display: 'grid', 
-              gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', 
-              gap: '24px',
-              marginTop: '36px' 
-            }}
-          >
+          <div className="pillars-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-9">
             <div 
               className="pillar-card card-glow"
               onMouseEnter={handleCardMouseEnter}
@@ -364,15 +336,7 @@ export default function AboutPage() {
               boxShadow: '0 24px 48px -16px rgba(11, 31, 58, 0.35)',
             }}
           >
-            <div
-              className="relative z-10"
-              style={{ 
-                display: 'grid', 
-                gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', 
-                gap: 'clamp(32px, 5vw, 56px)', 
-                alignItems: 'center' 
-              }}
-            >
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
               <div>
                 <span 
                   className="eyebrow" 

@@ -104,17 +104,7 @@ export default function ProcessPage() {
               return (
                 <div 
                   key={stg.num}
-                  style={{
-                    background: '#FFFFFF',
-                    borderRadius: '24px',
-                    border: '1px solid var(--line)',
-                    padding: 'clamp(28px, 4vw, 44px)',
-                    boxShadow: '0 12px 32px -12px rgba(11, 31, 58, 0.08)',
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-                    gap: ' clamp(24px, 4vw, 48px)',
-                    alignItems: 'center',
-                  }}
+                  className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 items-center bg-white rounded-3xl border border-[#DCE3EC] p-6 sm:p-10 shadow-[0_12px_32px_-12px_rgba(11,31,58,0.08)]"
                 >
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '16px' }}>
@@ -245,7 +235,7 @@ export default function ProcessPage() {
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px', marginTop: '36px' }}>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-9">
             <div style={{ background: '#FFFFFF', padding: '32px 28px', borderRadius: '20px', border: '1px solid var(--line)' }}>
               <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: 'var(--tint)', display: 'grid', placeItems: 'center', color: 'var(--cyan-700)', marginBottom: '18px' }}>
                 <ShieldCheck style={{ width: '22px', height: '22px' }} />

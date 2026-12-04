@@ -6,6 +6,8 @@ export default function Leadership() {
 
   useEffect(() => {
     if (isReducedMotion()) return;
+    const section = sectionRef.current;
+    if (!section) return;
 
     const ctx = gsap.context(() => {
       // Reveal wipes on founder portraits
@@ -60,13 +62,13 @@ export default function Leadership() {
           },
         }
       );
-    }, sectionRef);
+    }, section);
 
     return () => ctx.revert();
   }, []);
 
   return (
-    <section className="section zivaro-grad-mist" id="leadership" ref={sectionRef}>
+    <section className="section zivaro-grad-mist relative z-10 w-full overflow-x-clip scroll-mt-24" id="leadership" ref={sectionRef}>
       <div className="wrap">
         <div className="section-head">
           <div>

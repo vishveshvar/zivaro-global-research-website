@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { gsap, ScrollTrigger, isReducedMotion } from '../utils/gsap';
+import { gsap, isReducedMotion } from '../utils/gsap';
 
 export default function Methodology() {
   const containerRef = useRef(null);
@@ -8,17 +8,18 @@ export default function Methodology() {
     {
       num: 'Stage 01 · Strategic Scoping',
       title: 'Research Designed Around Business Impact',
-      description: 'Aligning on strategic decisions upfront to craft customized methodologies for Healthcare and B2B realities.',
+      description:
+        'Aligning on strategic decisions upfront to craft customized methodologies for Healthcare and B2B realities.',
       image: '/assets/img/about-consulting-meeting.webp',
       imgW: 736,
       imgH: 736,
       tags: ['Objective alignment', 'Customized methodology', 'Healthcare & B2B rigor'],
-      isDark: false,
     },
     {
       num: 'Stage 02 · Statistical Confidence',
       title: 'Quantitative Research',
-      description: 'Representative surveys and multi-country tracking programs engineered for statistical confidence at scale.',
+      description:
+        'Representative surveys and multi-country tracking programs engineered for statistical confidence at scale.',
       image: '/assets/img/hero-abstract-network.webp',
       imgW: 626,
       imgH: 469,
@@ -30,12 +31,12 @@ export default function Methodology() {
         'Longitudinal Tracking',
         'Multi-Country Programs',
       ],
-      isDark: false,
     },
     {
       num: 'Stage 03 · Deeper Context',
       title: 'Qualitative Research',
-      description: 'Uncovering the motivations, clinical perceptions, and decision dynamics behind complex stakeholder behaviors.',
+      description:
+        'Uncovering the motivations, clinical perceptions, and decision dynamics behind complex stakeholder behaviors.',
       image: '/assets/img/consumer-satisfaction.webp',
       imgW: 800,
       imgH: 1200,
@@ -46,12 +47,12 @@ export default function Methodology() {
         'Ethnographic Research',
         'Online Communities',
       ],
-      isDark: false,
     },
     {
       num: 'Stage 04 · Intelligence Into Action',
       title: 'Analytics & Strategic Consulting',
-      description: 'Translating primary research into predictive forecasting, segmentation, and intuitive executive dashboards.',
+      description:
+        'Translating primary research into predictive forecasting, segmentation, and intuitive executive dashboards.',
       image: '/assets/img/technology-telecommunications.webp',
       imgW: 735,
       imgH: 490,
@@ -63,96 +64,34 @@ export default function Methodology() {
         'Predictive Analytics',
         'Executive Dashboards',
       ],
-      isDark: true,
     },
   ];
 
   useEffect(() => {
     if (isReducedMotion()) return;
-
     const wrap = containerRef.current;
     if (!wrap) return;
 
-    const stack = wrap.querySelector('.stack');
-    const stageEls = Array.from(wrap.querySelectorAll('.stack .stage'));
-    if (!stack || stageEls.length < 2) return;
-
     const ctx = gsap.context(() => {
-      const isWide = window.innerWidth >= 768;
-      const BASE = isWide ? 92 : 80;
-      const STEP = isWide ? 22 : 16;
-      const SC = 0.045;
-      const DIM = 0.14;
-      const n = stageEls.length;
-      const last = stageEls[n - 1];
-
-      stack.classList.add('is-deck');
-      const topOf = (i) => BASE + i * STEP;
-
-      stageEls.forEach((st, i) => {
-        gsap.set(st, { zIndex: i + 1 });
-        if (i < n - 1) {
-          ScrollTrigger.create({
-            trigger: st,
-            start: `top ${topOf(i)}px`,
-            endTrigger: last,
-            end: `top ${topOf(n - 1)}px`,
-            pin: true,
-            pinSpacing: false,
-            refreshPriority: 1,
-          });
-        }
-
-        gsap.from(st.querySelectorAll('.stage-text > *'), {
-          y: 24,
-          opacity: 0,
-          stagger: 0.07,
-          duration: 0.8,
-          scrollTrigger: {
-            trigger: st,
-            start: 'top 80%',
-            once: true,
-          },
-        });
-
-        const img = st.querySelector('.stage-img');
-        if (img) {
-          gsap.from(img, {
-            y: 40,
-            scale: 0.96,
-            opacity: 0,
-            duration: 1,
+      const cards = gsap.utils.toArray('.methodology-card');
+      if (cards.length > 0) {
+        gsap.fromTo(
+          cards,
+          { opacity: 0, y: 24 },
+          {
+            opacity: 1,
+            y: 0,
+            stagger: 0.08,
+            duration: 0.65,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
             scrollTrigger: {
-              trigger: st,
-              start: 'top 85%',
+              trigger: '.methodology-grid',
+              start: 'top 86%',
               once: true,
             },
-          });
-        }
-      });
-
-      // Depth scaling and dimming as next cards arrive
-      for (let j = 1; j < n; j++) {
-        stageEls.slice(0, j).forEach((st, i) => {
-          const d0 = j - 1 - i;
-          const d1 = j - i;
-          gsap.fromTo(
-            st,
-            { scale: 1 - d0 * SC, '--dim': Math.min(0.6, d0 * DIM) },
-            {
-              scale: 1 - d1 * SC,
-              '--dim': Math.min(0.6, d1 * DIM),
-              ease: 'none',
-              immediateRender: false,
-              scrollTrigger: {
-                trigger: stageEls[j],
-                start: 'top bottom',
-                end: `top ${topOf(j)}px`,
-                scrub: true,
-              },
-            }
-          );
-        });
+          }
+        );
       }
     }, wrap);
 
@@ -161,10 +100,9 @@ export default function Methodology() {
 
   return (
     <section
-      className="section process zivaro-grad-feature"
+      className="section process zivaro-grad-feature relative z-10 w-full py-10 sm:py-16 lg:py-24 overflow-x-clip scroll-mt-24"
       id="process"
       ref={containerRef}
-      style={{ overflowX: 'clip' }}
     >
       {/* Navy Diagonal Beam & Bottom-Right Radial Gold Ambient Glow */}
       <div
@@ -184,22 +122,23 @@ export default function Methodology() {
       </div>
 
       <div className="wrap relative z-10">
-        
-        {/* Section Header */}
-        <div className="section-head">
-          <div>
-            <span className="eyebrow !bg-white/10 border border-[#C8A24D]/35 !text-[#DFBE6F]">
-              Our Methodological Excellence
+        {/* Clean Flex Header (Zero Empty Vertical Void Below) */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-6 sm:mb-10 lg:mb-14">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-2 font-head font-semibold text-xs uppercase tracking-[0.08em] px-3.5 py-1.5 rounded-full bg-white/10 border border-[#C8A24D]/35 text-[#F3D78B] mb-4">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#C8A24D]" aria-hidden="true" />
+              <span>Our Methodological Excellence</span>
             </span>
-            <h2 className="t1 !text-white">Methodologies Built for Decisions</h2>
-            <p className="mt-3 text-sm sm:text-base text-[#DCE3EC] max-w-xl leading-relaxed">
+            <h2 className="t1 !text-white !mb-0">Methodologies Built for Decisions</h2>
+            <p className="mt-3 text-sm sm:text-base text-[#DCE6F4] max-w-xl leading-relaxed">
               Multi-modal quantitative rigor, specialist qualitative depth, and predictive analytics engineered for senior decision-makers.
             </p>
           </div>
-          <div className="flex lg:justify-end">
+
+          <div className="shrink-0">
             <a
               href="/process"
-              className="btn btn-sm !bg-white/10 !text-white border border-white/25 hover:!border-[#C8A24D] hover:!bg-[#C8A24D] hover:!text-[#0B1F3A] backdrop-blur-md transition-colors duration-300"
+              className="btn btn-sm w-full sm:w-auto justify-center !bg-white/10 !text-white border border-white/25 hover:!border-[#C8A24D] hover:!bg-[#C8A24D] hover:!text-[#0B1F3A] backdrop-blur-md transition-colors duration-300"
             >
               <span>Explore Full Methodology</span>
               <span className="arr" aria-hidden="true">→</span>
@@ -207,38 +146,52 @@ export default function Methodology() {
           </div>
         </div>
 
-        {/* Stacking Card Deck */}
-        <div className="stack">
+        {/* Balanced Non-Overlapping Responsive Grid */}
+        <div className="methodology-grid mt-0 grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
           {stages.map((st) => (
-            <article 
-              key={st.num} 
-              className={`stage ${st.isDark ? 'stage-dark' : ''} transition-[border-color,transform] duration-300`}
+            <article
+              key={st.num}
+              className="methodology-card flex flex-col justify-between bg-[#0B1F3A]/90 border border-white/15 hover:border-[#C8A24D]/60 rounded-2xl overflow-hidden shadow-xl transition-colors duration-300"
             >
-              <div className="stage-text">
-                <span className="num">{st.num}</span>
-                <h3>{st.title}</h3>
-                <p>{st.description}</p>
-                <ul className="j-tags">
+              <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+                <div>
+                  <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#C8A24D]/15 border border-[#C8A24D]/45 text-[#F3D78B] text-xs font-semibold tracking-wider uppercase mb-4">
+                    {st.num}
+                  </span>
+                  <h3 className="text-white text-2xl sm:text-3xl font-bold tracking-tight leading-tight mb-3">
+                    {st.title}
+                  </h3>
+                  <p className="text-[#DCE6F4] text-sm sm:text-base leading-relaxed mb-5">
+                    {st.description}
+                  </p>
+                </div>
+
+                <ul className="flex flex-wrap gap-2">
                   {st.tags.map((tag, tIdx) => (
-                    <li key={tIdx}>{tag}</li>
+                    <li
+                      key={tIdx}
+                      className="bg-white/10 border border-white/20 text-white text-xs sm:text-sm px-3.5 py-1.5 rounded-full font-medium"
+                    >
+                      {tag}
+                    </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="stage-img">
-                <img 
-                  src={st.image} 
+              <div className="w-full aspect-[16/10] overflow-hidden border-t border-white/10 bg-[#08162B]">
+                <img
+                  src={st.image}
                   alt={st.title}
                   width={st.imgW}
                   height={st.imgH}
                   loading="lazy"
                   decoding="async"
+                  className="w-full h-full object-cover rounded-b-2xl block"
                 />
               </div>
             </article>
           ))}
         </div>
-
       </div>
     </section>
   );

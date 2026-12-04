@@ -55,14 +55,7 @@ export default function LeadershipPage() {
             </p>
           </div>
 
-          <div 
-            style={{ 
-              display: 'grid', 
-              gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', 
-              gap: 'clamp(28px, 4vw, 48px)',
-              marginTop: '40px' 
-            }}
-          >
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-7 lg:gap-12 mt-10">
             {leaders.map((ldr) => (
               <article 
                 key={ldr.name}
@@ -193,7 +186,7 @@ export default function LeadershipPage() {
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px', marginTop: '36px' }}>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-9">
             <div style={{ background: '#FFFFFF', padding: '32px 28px', borderRadius: '20px', border: '1px solid var(--line)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'var(--cyan-700)', marginBottom: '14px' }}>
                 <Building style={{ width: '20px', height: '20px' }} />

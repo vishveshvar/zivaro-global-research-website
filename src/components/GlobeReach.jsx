@@ -201,12 +201,12 @@ export default function GlobeReach() {
     <div
       id="geographic-reach"
       ref={containerRef}
-      className="scroll-mt-28 rounded-3xl zivaro-grad-radial-navy border border-[#1E3A5F] p-6 sm:p-10 text-white shadow-[0_24px_56px_-18px_rgba(11,31,58,0.45)] overflow-hidden"
+      className="scroll-mt-24 rounded-2xl sm:rounded-3xl zivaro-grad-radial-navy border border-[#1E3A5F] p-5 sm:p-8 lg:p-10 text-white shadow-[0_24px_56px_-18px_rgba(11,31,58,0.45)] overflow-hidden"
     >
-      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <div className="relative z-10 flex flex-col lg:grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
         {/* Left/Center: Deferred Programmatic 3D WebGL Globe */}
-        <div className="lg:col-span-6 relative flex flex-col items-center justify-center">
-          <div className="relative w-full max-w-[440px] aspect-square mx-auto flex items-center justify-center pointer-events-none select-none cursor-default">
+        <div className="w-full lg:col-span-6 relative flex flex-col items-center justify-center">
+          <div className="relative w-full max-w-[300px] sm:max-w-[380px] lg:max-w-[440px] aspect-square mx-auto flex items-center justify-center pointer-events-none select-none cursor-default">
             <div
               aria-hidden="true"
               className="absolute inset-4 rounded-full pointer-events-none"
@@ -229,7 +229,7 @@ export default function GlobeReach() {
             )}
           </div>
 
-          <div className="mt-3 w-full max-w-[440px] rounded-xl bg-[#0B1F3A] border border-[#1E3A5F] px-4 py-3 flex items-center justify-between gap-3 text-xs">
+          <div className="mt-3 w-full max-w-[300px] sm:max-w-[380px] lg:max-w-[440px] rounded-xl bg-[#0B1F3A] border border-[#1E3A5F] px-3.5 sm:px-4 py-2.5 sm:py-3 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 text-xs">
             <div className="flex items-center gap-2 min-w-0">
               <MapPin className="w-4 h-4 text-[#C8A24D] shrink-0" />
               <span className="font-semibold text-white truncate">
@@ -243,7 +243,7 @@ export default function GlobeReach() {
         </div>
 
         {/* Right: Region Toggle & Clickable Country Pills + Synced Hub Cards */}
-        <div className="lg:col-span-6 space-y-6">
+        <div className="w-full min-w-0 lg:col-span-6 space-y-6">
           <div>
             <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-[#C8A24D] mb-2">
               Geographic Reach
@@ -283,7 +283,7 @@ export default function GlobeReach() {
             })}
           </div>
 
-          <div className="flex flex-wrap gap-2.5">
+          <div className="flex flex-wrap gap-2">
             {currentRegion.markets.map((market) => {
               const isSelected = selectedMarket === market.name;
               return (
@@ -291,7 +291,7 @@ export default function GlobeReach() {
                   key={market.code}
                   type="button"
                   onClick={() => handleMarketSelect(market)}
-                  className={`px-3.5 py-2 rounded-xl text-xs sm:text-[13px] font-medium border transition-colors duration-200 flex items-center gap-2 ${
+                  className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border transition-colors duration-200 flex items-center gap-2 ${
                     isSelected
                       ? 'bg-[#122B4D] border-[#C8A24D] text-white shadow-[0_0_16px_rgba(200,162,77,0.28)]'
                       : 'bg-[#0B1F3A]/80 border-[#1E3A5F] text-[#DCE3EC] hover:border-[#C8A24D]/70 hover:text-white'
@@ -308,7 +308,7 @@ export default function GlobeReach() {
             })}
           </div>
 
-          <div className="pt-4 border-t border-[#1E3A5F] grid grid-cols-2 gap-4 text-xs">
+          <div className="pt-4 border-t border-[#1E3A5F] grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 text-xs">
             <div
               className={`rounded-xl p-3.5 border transition-colors duration-300 ${
                 isDubaiHubActive

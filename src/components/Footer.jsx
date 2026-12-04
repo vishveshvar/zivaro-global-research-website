@@ -33,15 +33,7 @@ export default function Footer() {
       />
       <div className="wrap relative z-10">
         {/* Top Editorial Row */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-            gap: '48px',
-            paddingBottom: '48px',
-            borderBottom: '1px solid #1E3A5F',
-          }}
-        >
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 pb-12 border-b border-[#1E3A5F]">
           {/* Brand Col */}
           <div>
             <a

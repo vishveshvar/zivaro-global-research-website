@@ -98,7 +98,8 @@ export function parseNavigationTarget(inputPath) {
 
   const params = new URLSearchParams(search);
   const region = params.get('region');
-  const regionParam = region === 'gcc' || region === 'apac' ? region : null;
+  const validRegions = ['gcc', 'apac', 'mea', 'europe', 'noram', 'latam'];
+  const regionParam = validRegions.includes(region) ? region : null;
 
   return {
     path: normalizePath(pathPart || '/'),
@@ -108,22 +109,64 @@ export function parseNavigationTarget(inputPath) {
   };
 }
 
+let activeScrollTimers = [];
+
+function clearPendingScrollTimers() {
+  activeScrollTimers.forEach((id) => clearTimeout(id));
+  activeScrollTimers = [];
+}
+
 function scrollToTargetOrTop(hash) {
+  clearPendingScrollTimers();
+  if (typeof document !== 'undefined') {
+    document.body.style.overflow = '';
+  }
+
   if (hash && hash.length > 1) {
     const id = hash.slice(1);
-    const attemptScroll = (triesLeft) => {
+    const getOffset = () => (window.innerWidth >= 1024 ? 88 : 72);
+
+    const scrollToEl = (behavior) => {
+      const el = document.getElementById(id);
+      if (!el) return false;
+      const navOffset = getOffset();
+      const targetTop = Math.max(0, el.getBoundingClientRect().top + window.scrollY - navOffset);
+      window.scrollTo({ top: targetTop, behavior });
+      return true;
+    };
+
+    const runAttempt = (triesLeft) => {
       const el = document.getElementById(id);
       if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        setTimeout(() => ScrollTrigger.refresh(), 180);
+        ScrollTrigger.refresh();
+        scrollToEl('smooth');
+
+        const verifyTimer = setTimeout(() => {
+          ScrollTrigger.refresh();
+          const target = document.getElementById(id);
+          if (!target) return;
+          const navOffset = getOffset();
+          const rect = target.getBoundingClientRect();
+          if (Math.abs(rect.top - navOffset) > 16) {
+            window.scrollTo({
+              top: Math.max(0, rect.top + window.scrollY - navOffset),
+              behavior: 'instant',
+            });
+          }
+        }, 700);
+        activeScrollTimers.push(verifyTimer);
       } else if (triesLeft > 0) {
-        setTimeout(() => attemptScroll(triesLeft - 1), 60);
+        const retryTimer = setTimeout(() => runAttempt(triesLeft - 1), 60);
+        activeScrollTimers.push(retryTimer);
       }
     };
-    requestAnimationFrame(() => attemptScroll(8));
+
+    const initTimer = setTimeout(() => runAttempt(10), 40);
+    activeScrollTimers.push(initTimer);
   } else {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    setTimeout(() => ScrollTrigger.refresh(), 60);
+    const t = setTimeout(() => ScrollTrigger.refresh(), 60);
+    activeScrollTimers.push(t);
   }
 }
 

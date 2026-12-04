@@ -74,7 +74,7 @@ export default function Hero() {
       } else {
         gsap.set('.hl-bar', { scaleX: 1 });
       }
-    }, heroRef);
+    }, hero);
 
     return () => {
       window.removeEventListener('resize', resize);
@@ -85,7 +85,7 @@ export default function Hero() {
 
   return (
     <section
-      className="hero zivaro-grad-hero-bold w-full relative overflow-hidden justify-start pt-12 sm:pt-16 lg:pt-20 pb-16 lg:pb-24"
+      className="hero zivaro-grad-hero-bold w-full relative overflow-hidden justify-start pt-8 pb-10 sm:pt-14 sm:pb-16 lg:pt-20 lg:pb-24 scroll-mt-24"
       id="top"
       ref={heroRef}
     >
@@ -120,20 +120,20 @@ export default function Hero() {
       {/* Centered Single-Column Typography Layout */}
       <div className="wrap relative z-10">
         <div className="max-w-5xl mx-auto text-center flex flex-col items-center justify-start">
-          <div className="hero-eyebrow-container flex justify-center">
-            <span className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-white/10 backdrop-blur-md border border-[#C8A24D]/60 text-[#C8A24D] font-head font-semibold text-xs sm:text-sm tracking-[0.16em] uppercase">
+          <div className="hero-eyebrow-container flex justify-center max-w-full">
+            <span className="inline-flex items-center gap-2 sm:gap-2.5 px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full bg-white/10 backdrop-blur-md border border-[#C8A24D]/60 text-[#C8A24D] font-head font-semibold text-[10.5px] sm:text-xs tracking-[0.1em] sm:tracking-[0.16em] uppercase max-w-full">
               <span className="w-1.5 h-1.5 rounded-full bg-[#C8A24D] shrink-0" />
               <span>HEALTHCARE &amp; B2B MARKET INTELLIGENCE · GCC · MIDDLE EAST · APAC · MEA · EUROPE · NORAM · LATAM</span>
             </span>
           </div>
 
-          <h1 className="hero-h1 font-head text-5xl sm:text-6xl lg:text-[4.5rem] xl:text-[5rem] font-bold leading-[1.08] tracking-tight !text-white mt-6 !mb-0">
+          <h1 className="hero-h1 font-head text-3xl sm:text-5xl lg:text-[4.5rem] xl:text-[5rem] font-bold leading-[1.12] lg:leading-[1.08] tracking-tight !text-white mt-4 sm:mt-6 !mb-0">
             Transforming Data into{' '}
             <span className="relative inline-block">
               <span>Strategic Advantage</span>
               <span
                 aria-hidden="true"
-                className="hl-bar block w-full h-[5px] rounded-full mt-1.5 origin-left"
+                className="hl-bar block w-full h-[4px] sm:h-[5px] rounded-full mt-1.5 origin-left"
                 style={{
                   background: 'linear-gradient(90deg, #C8A24D, #DFBE6F)',
                 }}
@@ -141,13 +141,13 @@ export default function Hero() {
             </span>
           </h1>
 
-          <p className="hero-lead-text text-lg sm:text-xl lg:text-[1.3rem] max-w-3xl mx-auto leading-relaxed mt-6 text-[#E2EBF6]">
+          <p className="hero-lead-text text-sm sm:text-xl lg:text-[1.3rem] max-w-3xl mx-auto leading-relaxed mt-4 sm:mt-6 text-[#E2EBF6]">
             Evidence-based market intelligence, strategic research, and advanced analytics for Healthcare and B2B leaders across the GCC, Middle East, APAC, MEA, Europe, Noram, and Latam — anchored in Dubai, UAE and India.
           </p>
 
-          <div className="hero-actions flex flex-wrap items-center justify-center gap-4 mt-9">
+          <div className="hero-actions flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 mt-6 sm:mt-9 w-full sm:w-auto">
             <a
-              className="btn !px-8 !py-4 !text-base !font-semibold !rounded-xl bg-gradient-to-r from-[#C8A24D] to-[#DFBE6F] !text-[#08162B] hover:brightness-110 transition-[filter,box-shadow] duration-200 shadow-[0_14px_32px_-10px_rgba(200,162,77,0.55)]"
+              className="btn w-full sm:w-auto justify-center !px-7 sm:!px-8 !py-3.5 sm:!py-4 !text-sm sm:!text-base !font-semibold !rounded-xl bg-gradient-to-r from-[#C8A24D] to-[#DFBE6F] !text-[#08162B] hover:brightness-110 transition-[filter,box-shadow] duration-200 shadow-[0_14px_32px_-10px_rgba(200,162,77,0.55)]"
               href="#services"
               data-magnetic
             >
@@ -159,7 +159,7 @@ export default function Hero() {
               </span>
             </a>
             <a
-              className="btn !px-8 !py-4 !text-base !font-semibold !rounded-xl !bg-transparent border border-white/40 !text-white hover:!border-[#C8A24D] hover:!bg-white/10 transition-colors duration-200"
+              className="btn w-full sm:w-auto justify-center !px-7 sm:!px-8 !py-3.5 sm:!py-4 !text-sm sm:!text-base !font-semibold !rounded-xl !bg-transparent border border-white/40 !text-white hover:!border-[#C8A24D] hover:!bg-white/10 transition-colors duration-200"
               href="#contact"
               data-magnetic
             >
@@ -167,38 +167,38 @@ export default function Hero() {
             </a>
           </div>
 
-          {/* Centered Verified Metrics Row */}
-          <ul className="hero-metrics w-full max-w-3xl mt-12 pt-7 border-t border-white/15 flex flex-wrap items-center justify-center gap-10 sm:gap-14 md:gap-0 md:divide-x md:divide-white/15">
-            <li className="md:px-10 first:md:pl-0 last:md:pr-0 text-center">
-              <b className="block font-head font-bold text-3xl sm:text-4xl text-white tracking-tight leading-none">
+          {/* Centered Single-Line 3-Column Metrics Row */}
+          <ul className="hero-metrics grid grid-cols-3 gap-2 sm:gap-8 w-full max-w-3xl divide-x divide-white/15 text-center mt-8 sm:mt-12 pt-5 sm:pt-7 border-t border-white/15">
+            <li className="px-1 sm:px-6 text-center min-w-0">
+              <b className="block font-head font-bold text-xl sm:text-3xl lg:text-4xl text-white tracking-tight leading-none">
                 30+
               </b>
-              <span className="block text-sm font-semibold text-white mt-2">
+              <span className="block text-[11px] sm:text-sm font-semibold text-white leading-tight mt-1">
                 Target Markets
               </span>
-              <span className="block text-xs text-[#CBD7E8] mt-1">
+              <span className="block text-[9px] sm:text-xs text-[#CBD7E8]/80 leading-snug mt-0.5 px-1">
                 GCC · Middle East · APAC · MEA · Europe · Noram · Latam
               </span>
             </li>
-            <li className="md:px-10 first:md:pl-0 last:md:pr-0 text-center">
-              <b className="block font-head font-bold text-3xl sm:text-4xl text-white tracking-tight leading-none">
+            <li className="px-1 sm:px-6 text-center min-w-0">
+              <b className="block font-head font-bold text-xl sm:text-3xl lg:text-4xl text-white tracking-tight leading-none">
                 2
               </b>
-              <span className="block text-sm font-semibold text-white mt-2">
+              <span className="block text-[11px] sm:text-sm font-semibold text-white leading-tight mt-1">
                 Strategic Hubs
               </span>
-              <span className="block text-xs text-[#CBD7E8] mt-1">
+              <span className="block text-[9px] sm:text-xs text-[#CBD7E8]/80 leading-snug mt-0.5 px-1">
                 Dubai, UAE &amp; India HQ
               </span>
             </li>
-            <li className="md:px-10 first:md:pl-0 last:md:pr-0 text-center">
-              <b className="block font-head font-bold text-3xl sm:text-4xl text-white tracking-tight leading-none">
+            <li className="px-1 sm:px-6 text-center min-w-0">
+              <b className="block font-head font-bold text-xl sm:text-3xl lg:text-4xl text-white tracking-tight leading-none">
                 35
               </b>
-              <span className="block text-sm font-semibold text-white mt-2">
+              <span className="block text-[11px] sm:text-sm font-semibold text-white leading-tight mt-1">
                 Specialized Sectors
               </span>
-              <span className="block text-xs text-[#CBD7E8] mt-1">
+              <span className="block text-[9px] sm:text-xs text-[#CBD7E8]/80 leading-snug mt-0.5 px-1">
                 15 Healthcare · 20 B2B
               </span>
             </li>

@@ -8,13 +8,15 @@ export default function PageHeader({ eyebrow, title, lead, breadcrumb }) {
 
   useEffect(() => {
     if (isReducedMotion()) return;
+    const header = headerRef.current;
+    if (!header) return;
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        headerRef.current.querySelectorAll('.wrap > *'),
+        header.querySelectorAll('.wrap > *'),
         { opacity: 0, y: 16 },
         { opacity: 1, y: 0, stagger: 0.07, duration: 0.65, ease: 'power3.out' }
       );
-    }, headerRef);
+    }, header);
 
     return () => ctx.revert();
   }, [title]);
@@ -22,11 +24,7 @@ export default function PageHeader({ eyebrow, title, lead, breadcrumb }) {
   return (
     <div
       ref={headerRef}
-      className="page-intro zivaro-grad-feature py-16 lg:py-20 relative overflow-hidden text-white"
-      style={{
-        paddingTop: 'calc(var(--head) + 52px)',
-        paddingBottom: 'clamp(48px, 6vw, 76px)',
-      }}
+      className="page-intro zivaro-grad-feature pt-10 pb-10 sm:pt-14 sm:pb-14 lg:pt-16 lg:pb-18 relative overflow-hidden text-white"
     >
       {/* Subtle Architectural Diagonal Beam Overlay */}
       <div

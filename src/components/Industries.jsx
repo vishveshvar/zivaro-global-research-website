@@ -69,7 +69,9 @@ export default function Industries() {
 
   useEffect(() => {
     const reduce = isReducedMotion();
+    const section = sectionRef.current;
     const marquee = marqueeRef.current;
+    if (!section) return;
     let cleanupMarquee = null;
 
     const ctx = gsap.context(() => {
@@ -137,7 +139,7 @@ export default function Industries() {
           };
         }
       }
-    }, sectionRef);
+    }, section);
 
     return () => {
       cleanupMarquee?.();
@@ -146,7 +148,11 @@ export default function Industries() {
   }, []);
 
   return (
-    <section className="section zivaro-grad-mist has-marquee" id="expertise" ref={sectionRef}>
+    <section
+      className="section zivaro-grad-mist has-marquee relative z-10 w-full overflow-x-clip scroll-mt-24 pt-10 sm:pt-16 lg:pt-24 pb-0"
+      id="expertise"
+      ref={sectionRef}
+    >
       <div className="wrap">
         {/* Section Header + Practice Toggle Tabs */}
         <div className="section-head">
@@ -158,7 +164,7 @@ export default function Industries() {
             <p className="lead">
               Dedicated research practices tailored to clinical ecosystems and high-stakes B2B enterprise markets.
             </p>
-            <div className="inline-flex p-1 rounded-xl bg-white border border-[#DCE3EC] shadow-sm gap-1">
+            <div className="flex flex-wrap sm:inline-flex w-full sm:w-auto p-1 rounded-xl bg-white border border-[#DCE3EC] shadow-sm gap-1">
               {PRACTICES.map((pr) => {
                 const IconComp = pr.icon;
                 const isActive = activeTab === pr.key;
@@ -242,7 +248,7 @@ export default function Industries() {
                 ))}
               </div>
 
-              <div className="pt-2 flex items-center justify-between border-t border-[#DCE3EC]">
+              <div className="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-[#DCE3EC]">
                 <a
                   href="/industries"
                   className="inline-flex items-center gap-2 text-sm font-semibold text-[#0B1F3A] hover:text-[#8F6F28] transition-colors"
@@ -262,8 +268,8 @@ export default function Industries() {
         </div>
       </div>
 
-      {/* Infinite Horizontal Marquee Ticker */}
-      <div ref={marqueeRef} className="marquee">
+      {/* Bounded Horizontal Marquee Ticker */}
+      <div ref={marqueeRef} className="marquee w-full overflow-hidden py-4 relative z-10">
         <div className="marquee-track">
           {MARQUEE_SECTORS.map((sector, sIdx) => (
             <span key={sIdx}>{sector}</span>

@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import {
   MapPin,
   Phone,
+  Clock,
   Linkedin,
   ChevronDown,
   Menu,
@@ -120,8 +121,10 @@ export default function Navbar() {
 
   const handleNavClick = (e, href) => {
     e.preventDefault();
+    e.stopPropagation();
     setActiveDropdown(null);
     setMobileDrawerOpen(false);
+    document.body.style.overflow = '';
     navigate(href);
   };
 
@@ -167,7 +170,7 @@ export default function Navbar() {
 
       {/* TIER 2: MAIN STICKY NAVBAR */}
       <nav
-        className={`w-full bg-[#FFFFFF] h-[80px] min-h-[80px] border-b border-[#DCE3EC] transition-shadow duration-300 ${
+        className={`w-full bg-[#FFFFFF] h-16 lg:h-[80px] min-h-[64px] lg:min-h-[80px] border-b border-[#DCE3EC] transition-shadow duration-300 ${
           isScrolled ? 'shadow-[0_4px_24px_rgba(11,31,58,0.08)]' : ''
         }`}
         aria-label="Main Navigation"
@@ -177,7 +180,7 @@ export default function Navbar() {
           <a
             href="/"
             onClick={(e) => handleNavClick(e, '/')}
-            className="flex items-center flex-shrink-0 py-2 focus:outline-none focus:ring-2 focus:ring-[#C8A24D] rounded-md"
+            className="flex items-center flex-shrink-0 py-1.5 focus:outline-none focus:ring-2 focus:ring-[#C8A24D] rounded-md"
             aria-label="Zivaro Global Research — Homepage"
           >
             <img
@@ -187,8 +190,8 @@ export default function Navbar() {
               height="242"
               loading="eager"
               decoding="sync"
-              fetchPriority="high"
-              className="h-[38px] md:h-[42px] w-auto object-contain"
+              fetchpriority="high"
+              className="h-9 lg:h-[42px] w-auto object-contain"
             />
           </a>
 
@@ -391,11 +394,11 @@ export default function Navbar() {
           </div>
 
           {/* Right Side: Mobile Hamburger */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 lg:hidden">
             <button
               type="button"
               onClick={() => setMobileDrawerOpen(true)}
-              className="lg:hidden p-2 text-[#0B1F3A] hover:text-[#C8A24D] transition-colors focus:outline-none focus:ring-2 focus:ring-[#C8A24D] rounded-md"
+              className="lg:hidden w-11 h-11 min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-[#0B1F3A] hover:text-[#C8A24D] transition-colors focus:outline-none focus:ring-2 focus:ring-[#C8A24D] rounded-md"
               aria-label="Open mobile navigation menu"
               aria-expanded={mobileDrawerOpen}
             >
@@ -416,15 +419,15 @@ export default function Navbar() {
 
       {/* MOBILE SLIDE-OVER DRAWER */}
       <div
-        className={`fixed top-0 right-0 bottom-0 w-full max-w-[330px] bg-[#0B1F3A] text-white z-[70] lg:hidden shadow-2xl overflow-y-auto p-6 flex flex-col justify-between transition-transform duration-300 ease-out ${
+        className={`fixed top-0 right-0 bottom-0 h-full w-full max-w-[330px] bg-[#0B1F3A] text-white z-[70] lg:hidden shadow-2xl overflow-hidden p-5 sm:p-6 flex flex-col transition-transform duration-300 ease-out ${
           mobileDrawerOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
         role="dialog"
         aria-modal="true"
         aria-label="Mobile Navigation"
       >
-        <div>
-          <div className="flex items-center justify-between pb-5 border-b border-[#1E3A5F]">
+        <div className="shrink-0">
+          <div className="flex items-center justify-between pb-4 border-b border-[#1E3A5F]">
             <a
               href="/"
               onClick={(e) => handleNavClick(e, '/')}
@@ -444,14 +447,15 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setMobileDrawerOpen(false)}
-              className="text-white hover:text-[#C8A24D] p-1.5 rounded-md transition-colors focus:outline-none focus:ring-1 focus:ring-[#C8A24D]"
+              className="w-11 h-11 min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-white hover:text-[#C8A24D] rounded-md transition-colors focus:outline-none focus:ring-1 focus:ring-[#C8A24D]"
               aria-label="Close navigation menu"
             >
               <X className="w-6 h-6 stroke-[2]" />
             </button>
           </div>
+        </div>
 
-          <nav className="mt-4 flex flex-col divide-y divide-[#1E3A5F]">
+        <nav className="mt-3 flex-1 min-h-0 overflow-y-auto overscroll-contain pr-1 flex flex-col divide-y divide-[#1E3A5F]">
             <a
               href="/about"
               onClick={(e) => handleNavClick(e, '/about')}
@@ -513,18 +517,32 @@ export default function Navbar() {
               CONTACT
             </a>
           </nav>
-        </div>
 
-        <div className="pt-6 border-t border-[#1E3A5F] mt-6">
-          <a
-            href="tel:+919962341868"
-            className="w-full bg-[#122B4D] border border-[#C8A24D]/60 hover:border-[#C8A24D] text-white py-3 px-4 rounded-lg flex items-center justify-center gap-2.5 font-semibold text-sm transition-colors duration-200 shadow-sm"
-          >
-            <Phone className="w-4 h-4 text-[#C8A24D] stroke-[2]" />
-            <span className="font-mono text-[13px]">+91 9962341868</span>
-          </a>
+        <div className="pt-4 border-t border-[#1E3A5F] mt-4 shrink-0">
+          <div className="space-y-2">
+            <a
+              href="tel:+971566630809"
+              className="w-full bg-[#122B4D] border border-[#C8A24D]/60 hover:border-[#C8A24D] text-white py-2.5 px-4 rounded-lg flex items-center justify-center gap-2 font-semibold text-xs transition-colors duration-200 shadow-sm"
+            >
+              <Phone className="w-3.5 h-3.5 text-[#C8A24D] stroke-[2]" />
+              <span className="text-[#C8A24D] uppercase tracking-wider">UAE:</span>
+              <span className="font-mono text-[13px]">+971566630809</span>
+            </a>
+            <a
+              href="tel:+919962341868"
+              className="w-full bg-[#122B4D] border border-[#1E3A5F] hover:border-[#C8A24D] text-white py-2.5 px-4 rounded-lg flex items-center justify-center gap-2 font-semibold text-xs transition-colors duration-200 shadow-sm"
+            >
+              <Phone className="w-3.5 h-3.5 text-[#C8A24D] stroke-[2]" />
+              <span className="text-[#C8A24D] uppercase tracking-wider">India:</span>
+              <span className="font-mono text-[13px]">+91 9962341868</span>
+            </a>
+          </div>
 
           <div className="mt-5 space-y-2.5 text-[12px] text-white/75">
+            <div className="flex items-start gap-2">
+              <Clock className="w-3.5 h-3.5 text-[#C8A24D] flex-shrink-0 mt-0.5" />
+              <span className="leading-snug">Monday – Friday · 9:00 AM – 6:00 PM</span>
+            </div>
             <div className="flex items-start gap-2">
               <MapPin className="w-3.5 h-3.5 text-[#C8A24D] flex-shrink-0 mt-0.5" />
               <span className="leading-snug">Dubai, UAE &amp; India HQ | GCC, Middle East, APAC, MEA, Europe, Noram &amp; Latam</span>

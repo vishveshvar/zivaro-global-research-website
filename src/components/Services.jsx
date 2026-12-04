@@ -1,4 +1,5 @@
-import React, { Suspense, lazy } from 'react';
+import React, { Suspense, lazy, useEffect, useRef } from 'react';
+import { gsap, ScrollTrigger, isReducedMotion } from '../utils/gsap';
 
 const StickyScroll = lazy(() =>
   import('./ui/sticky-scroll-reveal').then((mod) => ({ default: mod.StickyScroll }))
@@ -161,6 +162,7 @@ function ServiceVisualPanel({ item }) {
           alt={item.alt}
           width="800"
           height="597"
+          onLoad={() => ScrollTrigger.refresh()}
           className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
           loading="lazy"
           decoding="async"
@@ -184,37 +186,83 @@ const content = SERVICES_DATA.map((item) => ({
 }));
 
 export default function Services() {
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || isReducedMotion()) return;
+
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 1024px)', () => {
+      gsap.fromTo(
+        '.svc-head-anim > *',
+        { opacity: 0, y: 18 },
+        {
+          opacity: 1,
+          y: 0,
+          stagger: 0.08,
+          duration: 0.65,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 85%',
+            once: true,
+          },
+        }
+      );
+      ScrollTrigger.refresh();
+    });
+
+    mm.add('(max-width: 1023px)', () => {
+      gsap.fromTo(
+        '.svc-head-anim > *',
+        { opacity: 0, y: 14 },
+        {
+          opacity: 1,
+          y: 0,
+          stagger: 0.06,
+          duration: 0.55,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 88%',
+            once: true,
+          },
+        }
+      );
+    });
+
+    return () => mm.revert();
+  }, []);
+
   return (
-    <section 
-      className="section svc" 
+    <section
+      ref={sectionRef}
+      className="section svc relative z-10 w-full overflow-x-clip scroll-mt-24 py-10 sm:py-16 lg:py-20 bg-[#FFFFFF]"
       id="services"
-      style={{
-        background: 'var(--bg, #FFFFFF)',
-        position: 'relative',
-        paddingTop: 'clamp(40px, 5vw, 64px)',
-        paddingBottom: 'clamp(40px, 5vw, 64px)',
-      }}
     >
-      <div className="wrap" style={{ width: '100%' }}>
+      <div className="wrap w-full">
         {/* Section Header */}
-        <div className="section-head" style={{ marginBottom: 'clamp(20px, 3vw, 36px)' }}>
+        <div className="section-head svc-head-anim mb-6 sm:mb-10">
           <div>
             <span className="eyebrow">What We Do</span>
             <h2 className="t1">Our Research Capabilities</h2>
           </div>
           <div className="flex lg:justify-end">
-            <a href="/services" className="btn btn-secondary btn-sm">
+            <a href="/services" className="btn btn-secondary btn-sm w-full sm:w-auto justify-center">
               <span>View All Services</span>
               <span className="arr" aria-hidden="true">→</span>
             </a>
           </div>
         </div>
 
-        {/* Lazy-loaded Sticky Scroll Reveal */}
-        <div className="w-full min-h-[460px]">
+        {/* Lazy-loaded Interactive Capabilities Card / Sticky Scroll */}
+        <div className="w-full min-h-0 lg:min-h-[460px]">
           <Suspense
             fallback={
-              <div className="w-full h-[460px] rounded-3xl bg-[#F6F8FB] border border-[#DCE3EC] animate-pulse" />
+              <div className="w-full h-[320px] lg:h-[460px] rounded-2xl sm:rounded-3xl bg-[#F6F8FB] border border-[#DCE3EC] animate-pulse" />
             }
           >
             <StickyScroll content={content} />

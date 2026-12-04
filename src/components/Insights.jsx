@@ -125,9 +125,10 @@ Our Multi-Country Research Programs across 11 Asia-Pacific markets support:
   ];
 
   useEffect(() => {
+    const section = sectionRef.current;
     const carWrap = wrapRef.current;
     const car = trackRef.current;
-    if (!car || !carWrap) return;
+    if (!section || !car || !carWrap) return;
 
     const reduce = isReducedMotion();
     let dragInstance = null;
@@ -229,14 +230,14 @@ Our Multi-Country Research Programs across 11 Asia-Pacific markets support:
         window.removeEventListener('resize', handleResize);
         if (dragInstance) dragInstance.kill();
       };
-    }, sectionRef);
+    }, section);
 
     return () => ctx.revert();
   }, []);
 
   return (
     <>
-      <section className="section work zivaro-grad-mist" id="work" ref={sectionRef}>
+      <section className="section work zivaro-grad-mist relative z-10 w-full overflow-x-clip scroll-mt-24" id="work" ref={sectionRef}>
         <div className="wrap">
           {/* Section Header with Navigation Controls */}
           <div className="section-head">

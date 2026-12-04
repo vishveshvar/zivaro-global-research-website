@@ -15,6 +15,8 @@ export default function WorkPage() {
     document.title = 'Selected Work & Strategic Insights — Zivaro Global Research';
 
     if (isReducedMotion()) return;
+    const page = pageRef.current;
+    if (!page) return;
 
     const ctx = gsap.context(() => {
       // Staggered reveal for case study cards
@@ -53,7 +55,7 @@ export default function WorkPage() {
           },
         }
       );
-    }, pageRef);
+    }, page);
 
     return () => ctx.revert();
   }, []);
@@ -185,15 +187,7 @@ Our Multi-Country Research Programs across 11 Asia-Pacific markets support:
             </p>
           </div>
 
-          <div 
-            className="work-grid"
-            style={{ 
-              display: 'grid', 
-              gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', 
-              gap: '32px',
-              marginTop: '40px' 
-            }}
-          >
+          <div className="work-grid grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mt-10">
             {cases.map((cs) => (
               <article 
                 key={cs.id}

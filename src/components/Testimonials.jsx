@@ -100,23 +100,16 @@ export default function Testimonials() {
           },
         }
       );
-    }, sectionRef);
+    }, section);
 
     return () => ctx.revert();
   }, []);
 
   return (
     <section
-      className="section section-testimonials"
+      className="section section-testimonials bg-[#FFFFFF] relative overflow-x-clip py-10 sm:py-16 lg:py-24"
       id="testimonials"
       ref={sectionRef}
-      style={{
-        background: '#FFFFFF',
-        position: 'relative',
-        paddingTop: 'clamp(56px, 7vw, 96px)',
-        paddingBottom: 'clamp(56px, 7vw, 96px)',
-        overflow: 'hidden',
-      }}
     >
       {/* Scoped CSS for seamless marquee loop and reduced motion */}
       <style>{`

@@ -110,14 +110,7 @@ export default function ContactPage() {
       {/* Main Contact Section on Mist (Zero Redundant Double Header) */}
       <section className="section zivaro-grad-mist">
         <div className="wrap">
-          <div 
-            style={{ 
-              display: 'grid', 
-              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', 
-              gap: 'clamp(36px, 5vw, 64px)',
-              alignItems: 'flex-start',
-            }}
-          >
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-start">
             {/* Left Column: Direct Channels & Information */}
             <div>
               {/* Headquarters & Operational Hubs Card */}
@@ -370,7 +363,7 @@ export default function ContactPage() {
                       </div>
                     )}
 
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '16px' }}>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label 
                           htmlFor="firstName" 
@@ -427,7 +420,7 @@ export default function ContactPage() {
                       </div>
                     </div>
 
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '16px' }}>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label 
                           htmlFor="email" 
