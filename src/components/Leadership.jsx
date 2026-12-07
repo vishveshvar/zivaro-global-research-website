@@ -82,8 +82,8 @@ export default function Leadership() {
 
         <div className="people">
           {/* Anil V B */}
-          <article className="person bg-white/95 rounded-3xl p-6 border border-[#DCE3EC] shadow-[0_18px_42px_-20px_rgba(11,31,58,0.12)]">
-            <div className="img" data-wipe>
+          <article className="person max-lg:!grid-cols-1 bg-white/95 rounded-3xl p-6 border border-[#DCE3EC] shadow-[0_18px_42px_-20px_rgba(11,31,58,0.12)]">
+            <div className="img max-lg:mx-auto max-lg:w-full max-lg:max-w-[220px]" data-wipe>
               <img
                 src="/assets/img/founder-anil.webp"
                 alt="Anil V B, Co-Founder and Director"
@@ -93,7 +93,7 @@ export default function Leadership() {
                 decoding="async"
               />
             </div>
-            <div className="person-body">
+            <div className="person-body text-center lg:text-left">
               <h3>Anil V B</h3>
               <p className="role">Co-Founder &amp; Director · Bengaluru</p>
               <p>
@@ -106,8 +106,8 @@ export default function Leadership() {
           </article>
 
           {/* Manzoor Rahman */}
-          <article className="person bg-white/95 rounded-3xl p-6 border border-[#DCE3EC] shadow-[0_18px_42px_-20px_rgba(11,31,58,0.12)]">
-            <div className="img" data-wipe>
+          <article className="person max-lg:!grid-cols-1 bg-white/95 rounded-3xl p-6 border border-[#DCE3EC] shadow-[0_18px_42px_-20px_rgba(11,31,58,0.12)]">
+            <div className="img max-lg:mx-auto max-lg:w-full max-lg:max-w-[220px]" data-wipe>
               <img
                 src="/assets/img/founder-manzoor.webp"
                 alt="Manzoor Rahman, Co-Founder and Director"
@@ -117,7 +117,7 @@ export default function Leadership() {
                 decoding="async"
               />
             </div>
-            <div className="person-body">
+            <div className="person-body text-center lg:text-left">
               <h3>Manzoor Rahman</h3>
               <p className="role">Co-Founder &amp; Director · Dubai</p>
               <p>
