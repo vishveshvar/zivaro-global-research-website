@@ -14,6 +14,7 @@ export const StickyScroll = ({
     typeof window !== "undefined" ? window.matchMedia("(min-width: 1024px)").matches : true
   );
   const containerRef = useRef(null);
+  const touchGesture = useRef(null);
 
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 1024px)");
@@ -72,6 +73,46 @@ export const StickyScroll = ({
     }
   };
 
+  const handleTouchStart = ({ touches }) => {
+    touchGesture.current = null;
+    if (isDesktop || touches.length !== 1) return;
+
+    const { identifier, clientX, clientY } = touches[0];
+    touchGesture.current = {
+      identifier,
+      startX: clientX,
+      startY: clientY,
+      endX: clientX,
+      endY: clientY,
+    };
+  };
+
+  const handleTouchMove = ({ touches }) => {
+    const gesture = touchGesture.current;
+    if (!gesture || touches.length !== 1) return;
+
+    gesture.endX = touches[0].clientX;
+    gesture.endY = touches[0].clientY;
+  };
+
+  const handleTouchEnd = ({ changedTouches }) => {
+    const gesture = touchGesture.current;
+    touchGesture.current = null;
+    if (isDesktop || !gesture) return;
+
+    const touch = Array.from(changedTouches).find(({ identifier }) => identifier === gesture.identifier);
+    if (!touch) return;
+
+    gesture.endX = touch.clientX;
+    gesture.endY = touch.clientY;
+    const deltaX = gesture.endX - gesture.startX;
+    const deltaY = gesture.endY - gesture.startY;
+
+    if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY)) {
+      handleJumpToCard(activeCard + (deltaX < 0 ? 1 : -1));
+    }
+  };
+
   return (
     <div
       ref={containerRef}
@@ -80,9 +121,13 @@ export const StickyScroll = ({
     >
       <div className={isDesktop ? "sticky top-24 w-full" : "relative w-full"}>
         <motion.div
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={handleTouchEnd}
+          onTouchCancel={() => { touchGesture.current = null; }}
           animate={{ backgroundColor: currentBg }}
           transition={{ duration: 0.45, ease: "easeInOut" }}
-          className="relative w-full rounded-2xl sm:rounded-3xl p-4 sm:p-8 lg:p-12 border border-[#DCE3EC] shadow-[0_20px_50px_-20px_rgba(11,31,58,0.1)] overflow-hidden"
+          className="relative w-full max-lg:touch-pan-y rounded-2xl sm:rounded-3xl p-4 sm:p-8 lg:p-12 border border-[#DCE3EC] shadow-[0_20px_50px_-20px_rgba(11,31,58,0.1)] overflow-hidden"
         >
           {/* Top Status & Interactive Navigation Bar */}
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4 sm:mb-8 border-b border-[#DCE3EC] pb-3.5 sm:pb-4">
