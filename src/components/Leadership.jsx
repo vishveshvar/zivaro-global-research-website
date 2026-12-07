@@ -93,7 +93,7 @@ export default function Leadership() {
                 decoding="async"
               />
             </div>
-            <div className="person-body">
+            <div className="person-body text-center lg:text-left">
               <h3>Anil V B</h3>
               <p className="role">Co-Founder &amp; Director · Bengaluru</p>
               <p>
@@ -117,7 +117,7 @@ export default function Leadership() {
                 decoding="async"
               />
             </div>
-            <div className="person-body">
+            <div className="person-body text-center lg:text-left">
               <h3>Manzoor Rahman</h3>
               <p className="role">Co-Founder &amp; Director · Dubai</p>
               <p>
